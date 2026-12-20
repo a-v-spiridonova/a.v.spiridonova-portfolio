@@ -1,0 +1,16 @@
+.thumb.candy-art,.cookie.candy-art{
+  position:relative;display:block;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 94% 95%,#a01568,transparent 48%),radial-gradient(ellipse at 7% 7%,#592ec0,transparent 54%),#191531;
+}
+.candy-art i,.candy-art::before,.candy-art::after{
+  position:absolute;display:block;content:"";width:38%;aspect-ratio:500/172;
+  clip-path:polygon(0 50%,13.5% 0,86.5% 0,100% 50%,86.5% 100%,13.5% 100%);
+  background:center/100% 100% no-repeat
+}
+.candy-art::before{background-image:url(assets/sweets/cyber.webp);top:1%;left:-7%;transform:rotate(-25deg)}
+.candy-art::after{background-image:url(assets/sweets/crab.webp);bottom:1%;right:-6%;transform:rotate(-24deg)}
+.candy-art i:first-child{background-image:url(assets/sweets/bacon.webp);width:29%;top:0;right:-4%;transform:rotate(30deg)}
+.candy-art i:nth-child(2){background-image:url(assets/sweets/crab.webp);bottom:-3%;left:-3%;width:32%;transform:rotate(23deg)}
+.candy-art b{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:61%;aspect-ratio:1000/436;background:center/contain no-repeat url(assets/sweets/word.webp);mix-blend-mode:lighten;filter:contrast(1.42)}
+.candy-art.cookie b{width:63%}
+.candy-art b{clip-path:polygon(0 21%,5% 2%,18% 2%,24% 17%,24% 0,100% 0,100% 100%,0 100%)}

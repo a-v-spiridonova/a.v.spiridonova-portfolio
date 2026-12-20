@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 346" fill="#fffdf8">
+  <title>Игра</title>
+  <defs>
+    <!-- Broad serifs taper into the vertical, leaving open counters. -->
+    <path id="stem" d="M0 0H66V2C44 4 41 16 41 36V104C41 126 45 136 66 138V140H0V138C21 136 25 126 25 104V36C25 16 21 4 0 2Z"/>
+    <path id="star" d="M0 -15Q1 -1 15 0Q1 1 0 15Q-1 1 -15 0Q-1 -1 0 -15Z"/>
+  </defs>
+  <!-- И -->
+  <g transform="translate(7 5)">
+    <use href="#stem"/><use href="#stem" x="96"/>
+    <path d="M32 126L127 9L129 23L34 137Z"/>
+    <use href="#star" transform="translate(80 71) scale(.8)"/>
+  </g>
+  <!-- Г -->
+  <g transform="translate(195 5)">
+    <use href="#stem"/>
+    <path d="M33 0H151V53H149C143 18 123 4 90 4H59Q42 4 40 29Z"/>
+    <use href="#star" transform="translate(104 4) scale(.68)"/>
+  </g>
+  <!-- Р -->
+  <g transform="translate(7 177)">
+    <use href="#stem"/>
+    <path fill-rule="evenodd" d="M32 0H96C139 0 159 14 159 40C159 65 134 81 96 81H36V77H83C118 77 132 66 132 40C132 14 116 4 87 4H32Z"/>
+    <use href="#star" transform="translate(96 79) scale(.72)"/>
+  </g>
+  <!-- А -->
+  <g transform="translate(190 177)">
+    <path d="M0 138Q20 137 30 112L76 0H87L135 113Q145 136 164 138V140H96V138Q122 136 112 112L77 22L40 113Q31 137 57 138V140H0Z"/>
+    <path d="M39 96Q57 94 76 94H108V98H47Z"/>
+    <use href="#star" transform="translate(79 95) scale(.85)"/>
+  </g>
+  <use href="#star" transform="translate(180 338) scale(.48)"/>
+</svg>

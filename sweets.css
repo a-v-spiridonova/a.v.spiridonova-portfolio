@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+html{background:#1e1d2b;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+body{margin:auto;max-width:min(430px,48svh);container-type:inline-size}
+section{position:relative}
+img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+button{position:absolute;background:transparent;cursor:pointer;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffdc2f;outline-offset:1px}
+button:active{background:#ffffff15}
+.mark{position:absolute;width:7.6%;left:74.95%;aspect-ratio:1;border-radius:50%;background:url(assets/sweets/radio.webp) 50% 52% / 182% auto;pointer-events:none}
+.actions{position:sticky;bottom:0;height:27cqw;margin-top:-27cqw;background:linear-gradient(transparent,#1d1b2b 82%);pointer-events:none}
+.actions button{pointer-events:auto;left:22%;top:39%;width:56%;aspect-ratio:4.59;border-radius:100px;background:url(assets/sweets/enabled.webp) center 71%/178.6% auto}
+.actions button:disabled{background-image:url(assets/sweets/disabled.webp);cursor:default}
+
+main{position:relative;min-height:100svh;background:#1e1d2b;overflow-anchor:none}
+main:empty{display:none}
+.bank{position:relative;background:black;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:white;overflow:hidden}
+.bank .cookie{position:absolute;left:4.05%;top:52.95cqw;width:43.7%;height:24.9cqw;border-radius:5.5cqw}
+.cookie:active{background-color:#24243e;transform:scale(.98)}
+.operations{width:50.3333%;background:linear-gradient(to right,#000 8.5%,#2c2c2e 8.5% 93%,#000 93%)}
+.operations span{display:block;height:8cqw;padding-left:9.6cqw;font-size:4.2cqw}
+.cash{position:absolute;top:82.6667cqw;right:0;width:48.1333%}
+.accounts{width:23%}
+.account{position:absolute;left:23%;right:4.6%;top:124.2cqw;height:33cqw;background:#2c2c2e;border-radius:0 6.6cqw 6.6cqw 0;padding-top:5.25cqw}
+.account b{display:block;font-size:4.6cqw;padding-left:1.65cqw;line-height:6.25cqw}
+.account img{width:43cqw}
+.account i{display:block;margin-left:1.65cqw;width:13cqw;background:#101012;border-radius:1.6cqw;padding:4cqw 1cqw .5cqw;font:3cqw Arial}
+.platinum{top:162.4cqw;height:31.9cqw}.bank>img:last-child{position:relative}
+.platinum i{background:#a9b5c3;color:#303338;margin-top:1.4cqw}
+.webtop{background:url(assets/sweets/intro.webp) center top / 100% auto no-repeat}
+.bonus-art{position:absolute;left:3.7%;width:92.6%;top:43.15cqw;height:70.5cqw;border-radius:7cqw;background:url(assets/sweets/reward.webp) center 26.3%/139% auto no-repeat}
+.webtop{position:fixed;top:0;width:100cqw;height:25cqw;z-index:4}
+@media(prefers-reduced-motion:no-preference){
+  .enter{animation:slide-in .36s cubic-bezier(.2,.8,.25,1)}
+  @keyframes slide-in{from{transform:translateY(100svh)}}
+}
+.unwrapping{position:fixed;inset:0;margin:auto;width:100cqw;z-index:3;overflow:hidden;background:radial-gradient(ellipse at center,#352238,#1e1d2b 68%);animation:appear .14s ease-out}
+.unwrapping i{position:absolute;top:calc(50% - 16cqw);left:0;width:100%;height:32cqw;background:url(assets/sweets/tower.webp) center -118cqw/100% auto no-repeat;clip-path:polygon(9% 51%,17% 12%,50% 5%,51% 95%,18% 100%);animation:tear-left .68s cubic-bezier(.44,0,.5,1) both}
+.unwrapping i+i{clip-path:polygon(49.8% 5%,82% 0,92% 39%,84% 90%,50.8% 95%);animation-name:tear-right}
+@keyframes appear{from{opacity:0}}
+@keyframes tear-left{0%{transform:scale(.88)}35%{transform:none}68%{transform:translate(-9%,14%) rotate(-7deg)}100%{transform:translate(-57%,28%) rotate(-14deg);opacity:0}}
+@keyframes tear-right{0%{transform:scale(.88)}35%{transform:none}68%{transform:translate(9%,-14%) rotate(7deg)}100%{transform:translate(57%,-28%) rotate(14deg);opacity:0}}
+.unfold img{animation:card-pop .4s cubic-bezier(.18,.8,.35,1);transform-origin:50% 95cqw}
+.unfold~.actions{animation:appear .2s .22s both}
+@keyframes card-pop{from{transform:scale(.69) rotate(-5deg);opacity:.5}}
+.unwrapping.tearing{background:none;animation:wrappers-out .44s ease-in both;pointer-events:none}
+.tearing i{animation:move-left .44s ease-in both}
+.unwrapping.tearing i+i{animation-name:move-right}
+@keyframes wrappers-out{from{opacity:1}to{opacity:0}}
+@keyframes move-left{from{transform:translate(-5%,8%) rotate(-4deg)}to{transform:translate(-57%,28%) rotate(-14deg)}}
+@keyframes move-right{from{transform:translate(5%,-8%) rotate(4deg)}to{transform:translate(57%,-28%) rotate(14deg)}}
