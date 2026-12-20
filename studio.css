@@ -154,7 +154,8 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
 .shop-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .shop-links a{text-decoration:underline}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pushkin-shop .frame:hover img{scale:1.045}}
-.art-3 img,.art-5 img{object-fit:contain}
+.art-3 img{object-fit:contain}
+.showcase.art-5 img{object-fit:cover;object-position:center}
 .story-gallery{display:grid;gap:28px;margin-top:24px}
 .story-gallery.portrait{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .story-gallery figure{margin:0;min-width:0}
