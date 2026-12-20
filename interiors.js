@@ -95,7 +95,6 @@ const visuals={
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
- if(p.id===5)return '<div class="thumb showcase candy-art" aria-hidden="true"><i></i><i></i><b></b></div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
  const media=art.map(name=>{
