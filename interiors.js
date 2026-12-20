@@ -17,11 +17,11 @@ const projects = [
  'Задача летней кампании — познакомить москвичей с сервисом Т-Город в тот момент, когда они выбирают, куда зайти по пути. К кампании подключились больше 70 заведений Китай-города.|We wanted to introduce Muscovites to T-City just as they were deciding where to eat. More than 70 venues in Kitay-Gorod joined the summer campaign.',
  'Вместе с командой связала уличные афиши, рекламу в метро и онлайн-гид по Китай-городу. Для 23 партнёров мы придумали персонажей. По ним прохожий мог узнать в гиде заведение с плаката, посмотреть адрес и выбрать веранду или предложение с кешбэком.|Worked with the team to connect street posters, metro ads and a digital guide to Kitay-Gorod. We created characters for 23 partners so people could recognise a venue from a poster, check its location and find a terrace or a cashback offer.',
  [['70+','заведений в гиде|venues in the guide'],['23','персонажа для партнёров|partner characters']]],
- [14,'Новогодняя вечеринка|New Year Party','Кампания для карты Black · 2023|Black card campaign · 2023',
- 'Что происходит после итогов года в приложении банка?|What comes after the annual recap in a banking app?',
- 'В праздники нужно было дать клиентам повод чаще платить картой Black и возвращаться в приложение. В одном проекте нужно было объединить подарки партнёров, приглашения друзей и помощь фондам.|Over the holidays we wanted to encourage Black card payments and repeat visits to the app. The campaign had to bring partner gifts, friend invitations and charitable donations together.',
- 'Вместе с командой разработала сценарий вечеринки по мотивам детских утренников. Связала его с итогами года в приложении. Первый подарок клиент открывал сразу, за следующими возвращался после покупок, переводов или пожертвований.|Developed the party concept with the team, drawing on childhood holiday celebrations. Connected it to the annual recap in the app. Customers opened one gift immediately and came back for more after purchases, transfers or donations.',
- [['3 млн|3M','участников|participants'],['41,5 млн ₽|₽41.5M','перечислили в фонды|donated to charities'],['4,6 млн|4.6M','подарков выдали|gifts distributed'],['783 тыс.|783K','подарков отправили друзьям|gifts sent to friends']]],
+ [14,'Новогодний утренник|New Year’s Party','Тинькофф · 2023|Tinkoff · 2023',
+ 'Как превратить итоги года в приглашение на утренник?|How do you turn a year in review into a party invitation?',
+ 'В конце года клиенты видели в приложении, на что тратили деньги. Задача состояла в том, чтобы за этими цифрами человек узнал себя, захотел поделиться результатом с друзьями и вернулся за подарками.|The banking app showed customers their spending for the year. We wanted people to recognise themselves in the numbers, share their results with friends and return for gifts.',
+ 'Вместе с командой сториз разработала 23 титула и связала их с привычками клиентов. За траты на одежду и обувь можно было стать Котом в сапогах, за покупки в книжных — Хитрой лисичкой. Продумала путь от персональной истории до выбора подарка, приглашения друзей и участия в розыгрыше.|I developed 23 titles with the Stories team, matching characters to spending habits. Clothes and shoes could earn you Puss in Boots, while spending patterns the algorithm couldn’t decipher earned you the Clever Fox. I mapped the journey from a personal story to choosing a gift, inviting friends and entering the draw.',
+ [['3 085 277|3,085,277','участников|participants'],['4 593 798|4,593,798','подарков выдали|gifts issued'],['782 976|782,976','друзей присоединились по приглашению|friends joined by invitation'],['3 426 154|3,426,154','выполненных заданий|tasks completed'],['4,8%|4.8%','средняя конверсия в использование подарка|average gift redemption rate'],['>116 млн ₽|>₽116M','оборот по всем предложениям|turnover across all offers'],['15 млн|15M','охват внутренних коммуникаций|people reached through internal channels'],['41 449 003 ₽|₽41,449,003','перевели на благотворительность|donated to charity']]],
  [4,'Скиньте мяч|Pass the Ball','Грантовый конкурс|Grant programme',
  'Как детские мечты амбассадоров Т-Банка стали приглашением изменить свой двор|How the childhood dreams of T-Bank ambassadors invited people to reimagine their neighbourhoods',
  'Перед командой стояли три задачи — развивать ESG-направление Т-Банка, улучшить показатели бренда и повысить виральность кампании. Для этого нужна была история, которой люди захотят поделиться с друзьями и соседями.|T-Bank wanted to grow its ESG programme, improve brand metrics and inspire people to share the campaign with friends and neighbours.',
@@ -86,7 +86,7 @@ const sections=[
 const ordered=sections.flatMap(([,ids])=>ids.map(id=>projects.find(p=>p.id===id)));
 const visuals={
  16:['#f7cbe0','heart/cover'],
- 13:['#ffdf31','city-cover','guide'],14:['#633897','party','gifts'],
+ 13:['#ffdf31','city-cover','guide'],
  4:['#ffecaa','grant'],7:['#ded7ca','pushkin0','pushkin1'],
  5:['#211d28','ny-cover'],8:['#608ccf','saving'],
  10:['#2c1656','kotletka'],9:['#d9bff9','nakopidoku1','nakopidoku0'],
@@ -95,6 +95,7 @@ const visuals={
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
+ if(p.id===14)return '<div class="thumb showcase art-14"><img loading="lazy" src="assets/matinee/0-0.webp" alt=""><img loading="lazy" src="assets/matinee/0-1.webp" alt=""></div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
  const media=art.map(name=>{
@@ -116,6 +117,17 @@ function cases(){
 function caseBlocks(p){
  if(p.id===4)return yardStory(p);
  const blocks=[['Задача|Challenge',tr(p.task)],['Вклад в проект|Contribution',tr(p.role)]];
+ if(p.id===14){
+   const gallery=(key,caption)=>'<div class="story-gallery"><figure><button class="frame"><img loading="lazy" src="assets/matinee/'+key+'.webp" alt="'+caption+'"></button><figcaption>'+caption+'</figcaption></figure></div>';
+   blocks[1][1]+=gallery('titles',t('Четыре из 23 титулов. Из сториз по кнопке «Получить подарок» гости попадали на утренник.','Four of the 23 titles. The gift button in Stories took guests to the party.'));
+   blocks.push(
+    ['Персонажи|Characters',t('За образами обратились к детским утренникам. В костюмах сохранили узнаваемые детали — ушки на ободке, блестящую мишуру и варежки. Так у каждого титула появился свой герой.','Childhood holiday parties inspired the costumes. Headbands with ears, shiny tinsel and mittens gave each title its own character.')+gallery('25-2',t('От фотографий детских костюмов к персонажу для сториз.','From childhood costume references to a Stories character.'))],
+    ['Подарки и задания|Gifts and tasks','<p>'+t('На старте каждому гостю давали один мешок, а подписчикам Tinkoff Pro — два. Следующие открывались за приглашения друзей и серии заданий. Одним из заданий было пожертвование в фонд. Всего можно было получить восемь или девять подарков и билет на денежный розыгрыш.','Guests started with one gift bag, or two with Tinkoff Pro. Inviting friends and completing sets of tasks unlocked more bags. One task was a charity donation. Each guest could receive eight or nine gifts and a ticket to the cash draw.')+'</p><p>'+t('Выберите сценарий и листайте экраны свайпом или стрелками. Это макеты, все действия демонстрационные.','Choose a scenario and swipe or use the arrows. These are demo screens in Russian.')+'</p><matinee-flow></matinee-flow>'],
+    ['Итоги|Results',facts(p.metrics)],
+    ['Что узнали|What we learned',t('В механике «Поздравь друга» подарок получали оба участника. Через такие приглашения на утренник пришли 782 976 друзей. Ещё проверили, чаще ли люди используют подарок, если выбирают его сами. Первые результаты поддержали эту гипотезу, но вывод пока предварительный.','Both friends received a gift when one invited the other. Invitations brought 782,976 friends to the party. Early results also suggested that letting people choose a gift increased redemption, though the finding was preliminary.')]
+   );
+   return blocks;
+ }
  if(p.id===13){
    const image=(name,caption)=>'<figure><button class="frame"><img loading="lazy" src="assets/city/'+name+'.jpg" alt="'+caption+'"></button><figcaption>'+caption+'</figcaption></figure>';
    blocks.push(['Гид в приложении|In-app guide',
@@ -245,11 +257,6 @@ const walkthroughs={
  ['kitay11.png','Подборки помогают выбрать место по настроению или условиям кешбэка.|Browse by occasion or cashback offer.'],
  ['kitay13.png','В карточке кофейни собраны адрес, описание и условия предложения.|The café card brings its address, description and offer together.'],
  ['kitay14.png','На карте можно сравнить ближайшие заведения и открыть карточку из списка под ней.|Compare nearby venues and open a listing below the map.']],
- 14:[
- ['newyear8.png','На входе гость узнаёт, какой ему достался персонаж.|Guests meet their party character on arrival.'],
- ['newyear9.png','Из мешка можно выбрать один подарок. Условия видны до подтверждения.|Choose a gift from the bag and check the terms before claiming it.'],
- ['newyear17.png','Покупки и переводы входят в набор заданий. Рядом с каждым виден его статус.|A checklist tracks purchases and transfers in the next set of tasks.'],
- ['newyear23.png','Ссылку на подарок можно скопировать и отправить другу.|Copy a gift link to share with a friend.']],
  0:[
  ['prizopoly12.png','Первая подсказка показывает, где бросить кубик и начать ход.|The first hint points to the dice to start a turn.'],
  ['prizopoly13.png','На клетке станции игрок видит стоимость покупки и решает, тратить ли очки.|The station card shows the price before players spend their points.'],
