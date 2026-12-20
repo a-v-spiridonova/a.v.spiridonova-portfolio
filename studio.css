@@ -283,3 +283,13 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
 .recap th:first-child{text-align:left;padding-left:0;white-space:normal;overflow-wrap:anywhere}
 .recap thead{color:#626262}
 .recap td:last-child{font-weight:600}
+
+/* Reserve two complete rows even when the heading wraps. */
+@media(min-width:701px){
+ .files{min-height:calc(2 * min(7.2vw,118px) + 72px)}
+ .files .file{max-width:33.333%;white-space:normal}
+ .files .file span:last-child{max-width:100%;text-wrap:balance}
+}
+@media(max-width:700px){
+ .files{min-height:calc(2 * clamp(56px,17vw,80px) + 12px + 4.6em);font-size:clamp(12px,3.85vw,17px)}
+}

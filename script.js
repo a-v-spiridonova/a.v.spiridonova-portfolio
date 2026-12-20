@@ -3,16 +3,16 @@ let en = localStorage.getItem('language') === 'en';
 let list = false;
 const t = (ru,eng) => en ? eng : ru;
 const tabs = [
-  ['cases','Кейсы','Cases',12,12], ['cv','CV','CV',33,11],
-  ['experience','Опыт','Experience',73,17], ['about','Обо мне','About',50,40],
-  ['community','Выступления','Talks',21,53], ['approach','Как я работаю','How I work',80,61]
+  ['cases','Кейсы','Cases'], ['cv','CV','CV'],
+  ['experience','Опыт','Experience'], ['about','Обо мне','About'],
+  ['community','Выступления','Talks'], ['approach','Как я работаю','How I work']
 ];
 function tabLink(id) {
   return id==='cv' ? cvLink : 'href="#/'+id+'"';
 }
 function folder(tab) {
-  const [id,ru,eng,x,y] = tab;
-  return '<a class="file" data-route="#/'+id+'" style="left:'+x+'%;top:'+y+'%" '+tabLink(id)+'><span class="icon"><i class="folder-disc"></i></span><span>'+t(ru,eng)+'</span></a>';
+  const [id,ru,eng] = tab;
+  return '<a class="file" data-route="#/'+id+'" '+tabLink(id)+'><span class="icon"><i class="folder-disc"></i></span><span>'+t(ru,eng)+'</span></a>';
 }
 function peonyPoster() {
   const motion=typeof location!=='undefined' && location.search && new URLSearchParams(location.search).get('motion');
