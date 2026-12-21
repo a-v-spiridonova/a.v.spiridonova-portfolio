@@ -1,5 +1,5 @@
 // IDs are stable so previously shared links keep their meaning.
-const projects = [
+const allProjects = [
  [16,'Близко к сердцу|Close to Heart','ESG · Благотворительность|ESG · Giving',
  'Как помочь человеку найти фонд, который захочется поддерживать регулярно|Helping people find a charity they want to support regularly',
  'Фондам важна регулярная поддержка. Но человеку, который хочет помогать, бывает трудно выбрать организацию из длинного списка. Задача проекта — сократить путь от желания помочь до первого регулярного пожертвования.|Charities rely on steady support. Choosing an organisation from a long list can put people off before they start. The project aimed to make it easier to go from wanting to help to setting up a recurring donation.',
@@ -80,9 +80,9 @@ const projects = [
 const sections=[
  ['Спецпроекты и кампании|Special projects and campaigns',[13,14,4,16,7,5]],
  ['Финансовые сервисы|Financial services',[8,10,9]],
- ['Игры и развлечения|Games and entertainment',[0,3,1,12,2]]
+ ['Игры и развлечения|Games and entertainment',[0,3]]
 ];
-const ordered=sections.flatMap(([,ids])=>ids.map(id=>projects.find(p=>p.id===id)));
+const projects=sections.flatMap(([,ids])=>ids.map(id=>allProjects.find(p=>p.id===id)));
 const visuals={
  16:['#f7cbe0','heart/cover'],
  13:['#ffdf31','city-cover','guide'],14:['#633897','party','gifts'],
@@ -264,7 +264,7 @@ function yardStory(p){
 }
 
 function caseInterior(p){
- const next=ordered[(ordered.indexOf(p)+1)%ordered.length];
+ const next=projects[(projects.indexOf(p)+1)%projects.length];
  const blocks=caseBlocks(p);
  const menu='<nav><a href="#/cases" aria-label="'+t('Все кейсы','All cases')+'">←<span>'+t('Все кейсы','All cases')+'</span></a>'+blocks.map(([label],j)=>'<button data-jump="'+j+'">'+tr(label)+'</button>').join('')+'</nav>';
  const source=p.id===3?'<p class="source"><a href="https://www.tbank.ru/finance/blog/vacation-magic/">'+t('Магия отпуска','Vacation Magic')+' ↗</a> · <a href="'+p.url+'">'+t('Бегущий по сказке','Fairytale Runner')+' ↗</a></p>':p.url?'<p class="source"><a href="'+(p.url.startsWith('https')?p.url:'https://www.gamification-now.ru/cases/'+p.url)+'">'+(p.url.startsWith('https')?(p.id===4?t('Итоги конкурса 2024 года','2024 contest results'):t('О проекте','Project background')):'Gamification Now!')+' ↗</a></p>':'';
