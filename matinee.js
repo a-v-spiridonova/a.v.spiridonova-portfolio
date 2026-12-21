@@ -73,6 +73,65 @@ function bottom(el,label,action){return button(el,label,6,159,88,19,action)}
 function completeGroup(group){
   return [0,1,2].every(j=>done.has(group*3+j))
 }
+function enableBagScroll(bags,items){
+  const dots=document.createElement('div')
+  dots.className='bag-dots'
+  bags.after(dots)
+  const index=()=>Math.round(bags.scrollLeft/bags.clientWidth)
+  const slide=i=>bags.scrollTo({left:i*bags.clientWidth,behavior})
+  const controls=items.map(([,label],i)=>button(dots,label+' · '+(i+1),31+i*9.5,0,9.5,11,()=>slide(i)))
+  function sync(){
+    if(!bags.clientWidth)return
+    const visible=index()
+    controls.forEach((b,i)=>b.setAttribute('aria-current',i===visible))
+    current=visible
+  }
+  bags.addEventListener('scroll',sync)
+  bags.scrollLeft=current*bags.clientWidth
+  sync()
+  bags.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    const i=index()+(e.key==='ArrowRight'?1:-1)
+    bags.children[i]?.querySelector('button').focus({preventScroll:true})
+    slide(i)
+  }
+  // Native swipe and trackpad scrolling. Mouse dragging needs explicit handling.
+  let drag, blockClick=false
+  bags.onpointerdown=e=>{
+    blockClick=false
+    if(e.pointerType!=='mouse'||e.button!==0)return
+    drag={x:e.clientX,left:bags.scrollLeft,from:index()}
+  }
+  bags.onpointermove=e=>{
+    if(!drag||e.pointerType!=='mouse')return
+    const dx=e.clientX-drag.x
+    if(!blockClick){
+      if(Math.abs(dx)<5)return
+      blockClick=true
+      bags.setPointerCapture(e.pointerId)
+      bags.classList.add('dragging')
+    }
+    bags.scrollLeft=drag.left-dx
+  }
+  function finish(e){
+    if(!drag)return
+    const {x,from}=drag
+    drag=null
+    if(!blockClick)return
+    const dx=x-e.clientX
+    const target=e.type==='pointerup'&&Math.abs(dx)>bags.clientWidth*.13?from+Math.sign(dx):from
+    bags.classList.remove('dragging')
+    slide(target)
+  }
+  bags.onpointerleave=e=>{if(!blockClick)drag=null}
+  bags.onpointerup=bags.onpointercancel=bags.onlostpointercapture=finish
+  bags.addEventListener('click',e=>{
+    if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}
+    blockClick=false
+  },true)
+  return slide
+}
 function home(position=homeY){
   start(true)
   const bags=document.createElement('div')
@@ -84,16 +143,16 @@ function home(position=homeY){
    ['2-1','Открыть мешок Pro',()=>choose(true)],
    ['0-4','Розыгрыш',draw]
   ]
-  function slide(i){bags.scrollTo({left:i*bags.clientWidth,behavior})}
+  bags.setAttribute('aria-label','Мешки с подарками')
+  bags.setAttribute('role','region')
   items.forEach(([id,label,open],i)=>{
     const claimed=gifts.has(i)
     const el=frame(bags,claimed?'1-0':id,claimed?'Полученный подарок':label)
     button(el,claimed?'Что я получил':label,17,89,66,74,()=>{current=i;claimed?reward():open()})
     if(i>0)button(el,'Предыдущий мешок',0,90,17,73,()=>slide(i-1))
     if(i<items.length-1)button(el,'Следующий мешок',83,90,17,73,()=>slide(i+1))
-    items.forEach(([,name],k)=>button(el,name+' · '+(k+1),31+k*9.5,163,9.5,11,()=>slide(k)))
   })
-  bags.scrollLeft=current*bags.clientWidth
+  const slide=enableBagScroll(bags,items)
   const tasks=frame(main,'17-0','Поздравьте друзей и выполните комбо заданий')
   tasks.className='tasks'
   // Coordinates below are relative to the portion of the long artboard below the carousel.

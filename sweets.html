@@ -22,11 +22,11 @@
 <script>
 const matinee=new URLSearchParams(location.search).has('matinee')
 const demo=document.createElement('script')
-demo.src=matinee?'matinee.js?v=2':'sweets.js?v=recap5'
+demo.src=matinee?'matinee.js?v=bags3':'sweets.js?v=recap5'
 if(matinee){
   const css=document.createElement('link')
   css.rel='stylesheet'
-  css.href='matinee.css?v=2'
+  css.href='matinee.css?v=bags3'
   document.head.append(css)
   document.title='Новогодний утренник · Прототип'
   const tile=document.querySelector('.cookie')
