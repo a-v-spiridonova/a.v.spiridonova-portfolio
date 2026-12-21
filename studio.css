@@ -342,27 +342,8 @@ shop-carousel{display:block;margin:24px 0}
 .saving-chart i{display:block;height:1.55em;border-radius:1em;background:linear-gradient(90deg,#509932,#ffcd00)}
 
 /* Studio leadership and project navigation */
-.lead-copy{font-size:clamp(16px,1.4vw,23px);line-height:1.32;max-width:49ch;margin:0 0 1.4em;text-wrap:pretty}
-.lead-scale .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0}
-.lead-scale .facts strong{display:block;font-size:clamp(23px,2.4vw,42px);line-height:1.1;letter-spacing:-.04em}
-.lead-scale .facts span{display:block;font-size:clamp(13px,1vw,17px);line-height:1.22;margin-top:6px;color:#494949}
 .studio-link,.related{display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid currentColor;font-size:17px;font-weight:500;line-height:1.4}
 .studio-link:hover,.related:hover{color:#ab4b27}
-.lead-scale .studio-link{font-size:clamp(14px,1.15vw,18px);margin:18px 0 8px}
-.left h1{font-size:clamp(32px,min(3.55vw,6.2vh),70px);margin-bottom:14px}
-@media(min-width:701px){
- .desk{height:auto;min-height:max(calc(100svh - 88px),calc(43vw - 88px));padding-bottom:18px}
- .files{min-height:clamp(274px,24vw,425px)}
- .desk .wall{height:auto}
- body:has(.desk){padding-bottom:88px}
-}
-@media(max-width:700px){
- .lead-scale{order:2;border-top:1px solid #ddd;padding:19px 0 14px;margin-top:12px}
- .lead-scale .facts{gap:9px}
- .lead-scale .facts span{font-size:12px}
- .left h1{font-size:clamp(22px,6.6vw,36px);margin-bottom:10px}
- .lead-copy{font-size:16px;margin-bottom:8px}
-}
 .entry .meta{display:block;max-width:49ch;font-size:clamp(15px,1.3vw,19px);line-height:1.35;color:#535353;letter-spacing:normal}
 .inside[data-page=cases]>.studio-link{margin-bottom:4px}
 .list .entry>div:last-child{flex:1}

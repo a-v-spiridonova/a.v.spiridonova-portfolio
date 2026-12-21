@@ -31,7 +31,7 @@ function desktop() {
   const title = t('Саша Спиридонова — руководитель креативной студии Т‑Банка',
     'Sasha Spiridonova — Head of Creative Studio at T-Bank');
   return '<section class="desk"><div class="left"><h1>' + title +
-    '</h1><p class="lead-copy">'+t('Собираю команды, развиваю тимлидов и запускаю проекты на пересечении бренда, продукта и культуры.','I build teams, develop design leads and launch projects across brand, product and culture.')+'</p><div class="lead-scale">'+facts(leadership)+studioLink()+'</div><div class="files">' + tabs.map(folder).join('') + '</div></div>' +
+    '</h1><div class="files">' + tabs.map(folder).join('') + '</div></div>' +
     peonyPoster() + '</section>';
 }
 const heading = text => '<h1>'+text+'</h1>';
