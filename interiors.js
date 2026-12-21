@@ -94,7 +94,7 @@ const visuals={
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
- if(p.id===7)return '<div class="thumb showcase push-cover"><img loading="lazy" src="assets/pushkin/quest/ad.webp" alt=""></div>';
+ if(p.id===7)return '<div class="thumb showcase push-cover">'+['portrait','route','letter'].map(file=>'<span class="quest-phone"><span style="background-image:url(assets/pushkin/display/'+file+'.webp)"></span></span>').join('')+'</div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
  const media=art.map(name=>{
@@ -176,7 +176,8 @@ function caseBlocks(p){
      '<div class="push-entries"><a href="sweets.html?pushkin&v=1" target="quest-phone">'+t('Сайт до входа','Public site')+'</a><a href="sweets.html?pushkin&bank&v=1" target="quest-phone">'+t('Мобильный банк','Banking app')+'</a></div>'+
      '<iframe name="quest-phone" class="sweet-demo push-demo" loading="lazy" src="sweets.html?pushkin&v=1" title="Пушкин-квест"></iframe>'+
      '<p class="heart-note">'+t('Демо на основе макетов. Авторизация и операции условные. Задание «Слушать» показано без аудио.','This prototype uses the original designs. Sign-in and transactions are simulated. The listening task is shown without audio.')+' <a target="_blank" rel="noopener" href="sweets.html?pushkin&v=1">'+t('Открыть отдельно','Open separately')+' ↗</a></p>'],
-    ['Платёжные стикеры|Payment stickers','<div class="story-gallery"><figure><button class="frame"><img loading="lazy" src="assets/pushkin/quest/stamps.webp" alt="'+t('Стикеры Т-Pay с героями сказок Пушкина','T-Pay stickers featuring Pushkin’s fairy tales')+'"></button><figcaption>'+t('Золотая рыбка с главной страницы, белка и кот учёный из сказок перешли на платёжные стикеры. К каждому сюжету подобрали пушкинскую строку.','The goldfish from the landing page, a squirrel and the learned cat appeared on payment stickers alongside lines from Pushkin.')+'</figcaption></figure></div>'])
+    ['Платёжные стикеры|Payment stickers',pushkinArt(true)],
+    ['Афиши|Posters',pushkinArt(false)])
  }else blocks.push([label,walkthrough(p.id)]);
  if(p.id===5){
    blocks.push(['Дизайн конфет|Sweet design','<p>'+t('Для названий мы обыграли знакомые с детства сладости. Так «Раковые шейки» превратились в «Крабовые спинки». Отсылку поддержали яркая обёртка и иллюстрация краба.','The names play on familiar childhood sweets. A classic Russian candy called Crayfish Tails became Crab Backs, complete with a bright wrapper and a crab illustration.')+'</p>'+t('После 12 тестов с клиентами команда убрала лишние переходы. Теперь достаточно открыть фантик, чтобы увидеть траты за год в одной категории и выбрать бонус. Для каждой конфеты продумали три состояния.','After 12 customer tests the team removed extra navigation. Unwrapping a sweet revealed annual spending in one category and a choice of rewards. Each sweet had three states.')+storyGallery([
@@ -335,21 +336,20 @@ function campaignPlayer(){
 
 function pushkinShop(){
  const items=[
- 'Футболка «Счастливой лени верный сын» · «Товарищам»|T-shirt inspired by the poem To My Friends',
- 'Авоська «Невод» · «Сказка о рыбаке и рыбке»|The Seine string bag · The Tale of the Fisherman and the Fish',
- 'Футболка «Богат, хорош собою» · «Евгений Онегин»|T-shirt inspired by Eugene Onegin',
- 'Платок «Проза» · сюжеты из жизни и прозы Пушкина|Prose scarf · scenes from Pushkin’s life and fiction',
- 'Лимитированная коллекция к 225-летию Пушкина|Limited collection for Pushkin’s 225th anniversary',
- 'Платок «Сказка» · персонажи пушкинских сказок|Fairy Tale scarf · characters from Pushkin’s tales',
- 'Футболка «Поднялась — и расцвела» · «Сказка о мёртвой царевне и о семи богатырях»|T-shirt inspired by The Tale of the Dead Princess and the Seven Knights',
- 'Золотая рыбка · иллюстрация к запуску коллекции|The golden fish · campaign illustration',
- 'Футболка «Дум великих полн» · «Медный всадник»|T-shirt inspired by The Bronze Horseman'
+  ['leni.png','Футболка «Счастливой лени верный сын» · «Товарищам»|T-shirt inspired by the poem To My Friends'],
+  ['dum.png','Футболка «Дум великих полн» · «Медный всадник»|T-shirt inspired by The Bronze Horseman'],
+  ['look1.jpg','Авоська «Невод» · «Сказка о рыбаке и рыбке»|The Seine string bag · The Tale of the Fisherman and the Fish'],
+  ['look3.jpg','Платок «Проза» · сюжеты из жизни и прозы Пушкина|Prose scarf · scenes from Pushkin’s life and fiction'],
+  ['look2.jpg','Футболка «Богат, хорош собою» · «Евгений Онегин»|T-shirt inspired by Eugene Onegin'],
+  ['look5.jpg','Платок «Сказка» · персонажи пушкинских сказок|Fairy Tale scarf · characters from Pushkin’s tales'],
+  ['look6.jpg','Футболка «Поднялась — и расцвела» · «Сказка о мёртвой царевне и о семи богатырях»|T-shirt inspired by The Tale of the Dead Princess and the Seven Knights']
  ];
  const photo=(file,title)=>'<figure><button type="button" class="frame" aria-label="'+t('Увеличить — ','Enlarge — ')+tr(title)+'"><img loading="lazy" src="assets/pushkin/'+file+'" alt="'+tr(title)+'"></button><figcaption>'+tr(title)+'</figcaption></figure>';
  return '<div class="pushkin-shop"><p>'+t('К 225-летию Пушкина вместе с Т‑Шопом мы выпустили лимитированную коллекцию. В квесте поэт сопровождал игрока в путешествии, а для футболок мы предложили выбрать его строчку под своё настроение.','For Pushkin’s 225th anniversary, we teamed up with T-Shop on a limited collection. In the quest, the poet was a travelling companion. For the T-shirts, we invited people to choose a line that matched their mood.')+'</p>'+
- '<div class="shop-pair">'+photo('leni.png','«Счастливой лени верный сын»|A faithful son of happy idleness')+photo('dum.png','«Дум великих полн»|Full of great thoughts')+'</div>'+
+ '<shop-carousel><div class="shop-strip">'+items.map(([file,title])=>photo(file,title)).join('')+'</div>'+
+ '<div class="shop-controls"><button aria-label="'+t('Предыдущий товар','Previous product')+'">←</button><output></output><button aria-label="'+t('Следующий товар','Next product')+'">→</button></div></shop-carousel>'+
  '<p>'+t('На груди — короткая цитата, на спине — иллюстрация к произведению. Для аксессуаров выбрали другой ход. Невод из сказки о золотой рыбке стал авоськой, а сюжеты из сказок и прозы превратились в узоры для двух платков.','A short quote sits on the front of each shirt, with an illustration on the back. A fishing net from the tale of the golden fish became a string bag. Scenes from Pushkin’s stories and fairy tales became patterns for two scarves.')+'</p>'+
- '<div class="shop-mosaic">'+items.map((title,i)=>photo('look'+i+'.jpg',title)).join('')+'</div>'+
+
  '<div class="shop-links"><a href="https://www.tbank.ru/shop/catalog/collections/pushkin/">'+t('Коллекция в Т‑Шопе','T-Shop collection')+' ↗</a><a href="https://t.me/tbank/7601">'+t('Анонс Т‑Банка','Campaign announcement')+' ↗</a></div></div>';
 }
 
@@ -369,3 +369,69 @@ function satelliteExample(){
  '<fieldset class="satellite"><legend>'+t('Спутник связи · Уровень 2','Communications satellite · Level 2')+'</legend>'+
  choices.map(([name,price,detail],i)=>'<input type="radio" name="timing" id="timing-'+i+'" '+(i?'':'checked')+'><label for="timing-'+i+'">'+tr(name)+'</label><div><strong>'+price+' '+t('кристаллов','crystals')+'</strong><span>'+t('Добыча — 200 в час','Output — 200 per hour')+'</span><p>'+tr(detail)+'</p></div>').join('')+'</fieldset>';
 }
+
+function pushkinArt(phones){
+ const works=phones ? [['cat','Кот учёный|The learned cat'],['fish','Золотая рыбка|The golden fish'],['poet','Александр Пушкин|Alexander Pushkin']] :
+ [['fish-poster','Золотая рыбка|The golden fish'],['squirrel-poster','Белка|The squirrel']];
+ return '<div class="push-art '+(phones?'phones':'posters')+'">'+works.map(([name,label])=>{
+  const src='assets/pushkin/display/'+name+'.webp';
+  const picture=phones?`<svg class="sticker-device" viewBox="0 0 400 812">
+   <image href="assets/pushkin/display/iphone.svg" width="400" height="812"/>
+   <image href="${src}" x="48" y="540" width="304" height="178" style="clip-path:inset(0 round 26px);clip-path:inset(0 round 26px) fill-box"/>
+  </svg>`:`<img loading="lazy" src="${src}" alt="${tr(label)}">`;
+  return `<figure><button class="frame" aria-label="${t('Увеличить — ','Enlarge — ')+tr(label)}">${picture}</button><figcaption hidden>${tr(label)}</figcaption></figure>`;
+ }).join('')+'</div>';
+}
+
+customElements.define('shop-carousel',class extends HTMLElement{
+ connectedCallback(){
+  const strip=this.querySelector('.shop-strip');
+  const [prev,next]=this.querySelectorAll('button:not(.frame)');
+  const counter=this.querySelector('output');
+  const cards=[...strip.children];
+  const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+  const index=()=>Math.round(strip.scrollLeft/step());
+  const go=i=>strip.scrollTo({left:i*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  function update(){
+   prev.disabled=strip.scrollLeft<1;
+   next.disabled=strip.scrollWidth-strip.clientWidth-strip.scrollLeft<1;
+   const text=(index()+1)+' / '+cards.length;
+   if(counter.value!==text)counter.value=text;
+  }
+  prev.onclick=()=>go(index()-1);
+  next.onclick=()=>go(index()+1);
+  strip.onscroll=update;
+  strip.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   const target=cards.indexOf(e.target.closest('figure'))+(e.key==='ArrowRight'?1:-1);
+   cards[target]?.querySelector('button').focus({preventScroll:true});
+   go(target);
+  };
+  let start,dragged=false;
+  strip.ondragstart=()=>false;
+  strip.onpointerdown=e=>{
+   dragged=false;
+   if(e.pointerType==='mouse' && e.button===0)start={x:e.clientX,left:strip.scrollLeft};
+  };
+  strip.onpointermove=e=>{
+   if(!start||!(e.buttons&1))return;
+   const dx=e.clientX-start.x;
+   if(!dragged && Math.abs(dx)<5)return;
+   dragged=true;
+   strip.setPointerCapture(e.pointerId);
+   strip.classList.add('dragging');
+   strip.scrollLeft=start.left-dx;
+  };
+  strip.onpointerleave=strip.onpointerup=strip.onpointercancel=()=>{
+   if(start&&dragged){
+    const target=index();
+    strip.classList.remove('dragging');
+    go(target);
+   }
+   start=null;
+  };
+  strip.addEventListener('click',e=>{if(dragged&&e.detail)e.stopPropagation()},true);
+  update();
+ }
+});

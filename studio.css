@@ -142,15 +142,7 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
 @media(max-width:550px){.film-strip{gap:6px}.film-strip b{font-size:10px;padding:1px 3px;bottom:1px;left:1px}}
 .pushkin-shop p{margin:0;max-width:60ch;font-size:clamp(18px,1.65vw,24px);line-height:1.42;letter-spacing:-.015em}
 .pushkin-shop figure{min-width:0;margin:0}
-.shop-pair,.shop-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 36px}
-.shop-pair .frame{aspect-ratio:3/4;background:#eeefef}
 .pushkin-shop .frame img{padding:0;transition:scale .25s ease}
-.shop-pair figcaption,.shop-links{font-size:clamp(15px,1.25vw,18px);line-height:1.3;letter-spacing:normal}
-.shop-pair figcaption{margin-top:10px}
-.shop-mosaic{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden;margin-bottom:20px;background:#ffdd2d}
-.shop-mosaic .frame{aspect-ratio:1;border-radius:0;background:#ffdd2d}
-.shop-mosaic figcaption{display:none}
-.shop-mosaic button:focus-visible{outline-offset:-4px}
 .shop-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .shop-links a{text-decoration:underline}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pushkin-shop .frame:hover img{scale:1.045}}
@@ -295,11 +287,46 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
  .files{min-height:calc(2 * clamp(56px,17vw,80px) + 12px + 4.6em);font-size:clamp(12px,3.85vw,17px)}
 }
 
-.push-cover{background:#ffdd2d}
-.showcase.push-cover img{object-fit:contain}
 .push-web{height:min(56svh,460px);overflow:auto;border-radius:16px;background:#ffdd2d;scrollbar-width:thin}
 .push-web img{display:block;width:100%;height:auto}
 @media(max-width:700px){.push-web{height:65vw}}
 .reading .push-demo{height:min(75svh,810px);width:min(100%,36svh,388px);background:#ffdd2d}
 .push-entries{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:15px}
 .push-entries a{text-decoration:underline;text-underline-offset:4px}
+
+/* Pushkin quest */
+.push-cover{background:linear-gradient(130deg,#ffe971,#ffce13);container-type:inline-size}
+.quest-phone{position:absolute;width:25%;aspect-ratio: .49;top:50%;left:50%;translate:-50% -50%;padding:1cqw;border-radius:15% / 7.35%;background:#090909;box-shadow:0 0 0 .22cqw #909090,0 0 0 .38cqw #252525,0 2cqw 3cqw #61320050}
+.quest-phone:first-child{left:23%;rotate:-9deg}
+.quest-phone:last-child{left:77%;rotate:9deg}
+.quest-phone:nth-child(2){z-index:1;scale:1.07}
+.quest-phone>span{display:block;height:100%;border-radius:13% / 6.1%;background:#202020 center top/100% auto no-repeat}
+.quest-phone:first-child>span{background-position:center 2.5cqw}
+.quest-phone:after{content:'';position:absolute;top:2%;left:34%;width:32%;height:4%;border-radius:4cqw;background:black}
+.push-art{display:flex;align-items:center;gap:5%;padding:8%;background:linear-gradient(140deg,#f6f5f2,#deddd9);border-radius:16px;overflow:hidden}
+.push-art figure{flex:1;min-width:0;margin:0}
+.reading .push-art .frame{aspect-ratio:auto;background:none;border-radius:0;max-height:none;overflow:visible;filter:drop-shadow(0 10px 9px #24180438)}
+.sticker-device{width:100%;display:block}
+#zoom .sticker-device{width:min(78vw,35svh);display:block;margin:auto}
+.phones figure:first-child{rotate:-7deg}
+.phones figure:last-child{rotate:7deg}
+.reading .posters .frame{aspect-ratio:1;overflow:hidden}
+.posters .frame img{width:101%;height:101%}
+.posters figure:first-child{rotate:-3deg}
+.posters figure:last-child{rotate:2deg}
+shop-carousel{display:block;margin:24px 0}
+.shop-strip{--size:42%;display:flex;overflow-x:auto;gap:16px;position:relative;scroll-snap-type:x mandatory;scrollbar-width:none;user-select:none}
+.shop-strip::-webkit-scrollbar{display:none}
+.shop-strip.dragging{scroll-snap-type:none;cursor:grabbing}
+.shop-strip.dragging *{cursor:grabbing}
+.shop-strip figure{flex:0 0 var(--size);scroll-snap-align:start;margin:0}
+.shop-strip figure:last-child{margin-right:calc(100% - var(--size))}
+.reading .shop-strip .frame{aspect-ratio:3/4;background:#ffdd2d;max-height:none;outline-offset:-4px}
+.shop-strip .frame img{padding:0;pointer-events:none}
+.shop-strip figure:nth-child(-n+2) .frame{background:#eeefef}
+.shop-strip figcaption,.shop-links,.shop-controls{font-size:clamp(15px,1.25vw,18px);line-height:1.3;letter-spacing:normal}
+.shop-strip figcaption{margin-top:10px}
+.shop-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;font-variant-numeric:tabular-nums}
+.shop-controls button{width:44px;height:44px;border-radius:50%;background:#111;color:white;font-size:22px}
+.shop-controls button:disabled{opacity:.25;cursor:default}
+@media(max-width:700px){.shop-strip{--size:78%}}
