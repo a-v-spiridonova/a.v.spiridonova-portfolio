@@ -351,8 +351,6 @@ function pushkinShop(){
  return '<div class="pushkin-shop"><p>'+t('К 225-летию Пушкина вместе с Т‑Шопом мы выпустили лимитированную коллекцию. В квесте поэт сопровождал игрока в путешествии, а для футболок мы предложили выбрать его строчку под своё настроение.','For Pushkin’s 225th anniversary, we teamed up with T-Shop on a limited collection. In the quest, the poet was a travelling companion. For the T-shirts, we invited people to choose a line that matched their mood.')+'</p>'+
  '<shop-carousel><div class="shop-strip">'+items.map(([file,title])=>photo(file,title)).join('')+'</div>'+
  '<div class="shop-controls"><button aria-label="'+t('Предыдущий товар','Previous product')+'">←</button><output></output><button aria-label="'+t('Следующий товар','Next product')+'">→</button></div></shop-carousel>'+
- '<p>'+t('На груди — короткая цитата, на спине — иллюстрация к произведению. Для аксессуаров выбрали другой ход. Невод из сказки о золотой рыбке стал авоськой, а сюжеты из сказок и прозы превратились в узоры для двух платков.','A short quote sits on the front of each shirt, with an illustration on the back. A fishing net from the tale of the golden fish became a string bag. Scenes from Pushkin’s stories and fairy tales became patterns for two scarves.')+'</p>'+
-
  '<div class="shop-links"><a href="https://www.tbank.ru/shop/catalog/collections/pushkin/">'+t('Коллекция в Т‑Шопе','T-Shop collection')+' ↗</a><a href="https://t.me/tbank/7601">'+t('Анонс Т‑Банка','Campaign announcement')+' ↗</a></div></div>';
 }
 
