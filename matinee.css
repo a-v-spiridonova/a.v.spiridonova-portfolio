@@ -7,9 +7,34 @@ html,main{background:#100d23}
 }
 main{font:4cqw/1.25 Arial,sans-serif}
 .webtop{background-image:url(assets/matinee/0-1.webp);height:27.7cqw}
-.bags{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-.bags section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.bags img{height:174.7cqw;object-fit:cover}
+/* One stationary backdrop. Each slide exposes just the central gift and its button. */
+main:has(.bags){
+ padding-top:91cqw;
+ background:radial-gradient(ellipse 40% 10% at 0% 101%,#ac5b37,#371355 40%,transparent 100%) 0 0/100% 175cqw no-repeat,
+ radial-gradient(ellipse 25% 12% at 105% 101%,#48175c,transparent) 0 0/100% 175cqw no-repeat,#0c0806
+}
+main:has(.bags)::before{
+ content:"";position:absolute;inset:0 0 auto;height:96cqw;pointer-events:none;
+ background:url(assets/matinee/0-0.webp) top center/100% auto no-repeat;
+ mask-image:linear-gradient(black 89%,transparent)
+}
+.bags{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.bags::before,.bags::after{content:"";flex:0 0 17.5%}
+.bags section{flex:0 0 65%;height:71cqw;min-width:0;overflow:hidden;scroll-snap-align:center;scroll-snap-stop:always}
+.bags img{
+ position:absolute;top:-91cqw;left:-17.5cqw;width:100cqw;height:174.7cqw;object-fit:cover;
+ mask-image:linear-gradient(90deg,transparent 17.5%,black 23%,black 77%,transparent 82.5%),
+ linear-gradient(transparent 91cqw,black 96cqw,black 158.5cqw,transparent 162cqw);
+ mask-composite:intersect
+}
+.bags button{cursor:grab}
+.bags button:active,.bag-dots button:active{background:none}
+main button:focus-visible{outline:2px solid #fff9;outline-offset:-3px;border-radius:4cqw}
+.bags button:focus-visible{outline:none}
+.bags button:focus-visible::after{content:"";position:absolute;inset:auto 16% 2% 16%;height:17%;border-radius:8cqw;box-shadow:0 0 0 2px #fff}
+.bags.dragging{scroll-snap-type:none}
+.bags.dragging,.bags.dragging button{cursor:grabbing}
+.bag-dots{position:relative;height:12.7cqw}
 .tasks{overflow:hidden}
 .tasks img{margin-top:-174.7cqw}
 .done{border-radius:3cqw;background:#18152a;text-align:left;color:white;padding:0 3cqw;font-size:3.4cqw}
@@ -17,15 +42,5 @@ main{font:4cqw/1.25 Arial,sans-serif}
 .progress{background:#040319;color:white;font-size:3.1cqw}
 .notice{position:fixed;bottom:5cqw;left:50%;transform:translateX(-50%);width:84cqw;padding:4cqw;background:#e4dcff;color:#151126;border-radius:4cqw;text-align:center;pointer-events:none;z-index:5}
 .retry{z-index:3;border-radius:6cqw;background:#e4dcff;color:#151126;font-size:4cqw}
-.bags{cursor:grab;touch-action:pan-x pan-y pinch-zoom}
-.bags section{min-width:0}
-.bags.dragging{scroll-snap-type:none}
-.bags.dragging,.bags.dragging button{cursor:grabbing;background-color:transparent}
-main:has(.bags)::before{
- content:"";position:absolute;inset:0 0 auto;height:96cqw;pointer-events:none;z-index:1;
- background:url(assets/matinee/0-0.webp) top center/100% auto no-repeat;
- mask-image:linear-gradient(black 93%,transparent)
-}
-.bag-dots{position:relative;margin-top:-12cqw;height:12cqw;background:radial-gradient(ellipse 29% 56% at 50% 46%,#0d0810 66%,transparent)}
 .bag-dots button::after{content:"";display:block;width:1.55cqw;height:1.55cqw;margin:auto;border-radius:20px;background:#a49ebe}
 .bag-dots button[aria-current=true]::after{width:7cqw;background:#ddd5ff}

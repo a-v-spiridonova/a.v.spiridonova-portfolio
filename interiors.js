@@ -85,7 +85,7 @@ const sections=[
 const ordered=sections.flatMap(([,ids])=>ids.map(id=>projects.find(p=>p.id===id)));
 const visuals={
  16:['#f7cbe0','heart/cover'],
- 13:['#ffdf31','city-cover','guide'],
+ 13:['#ffdf31','city-cover','guide'],14:['#633897','party','gifts'],
  4:['#ffecaa','grant'],7:['#ded7ca','pushkin0','pushkin1'],
  5:['#211d28','ny-cover'],8:['#608ccf','saving'],
  10:['#2c1656','kotletka'],9:['#d9bff9','nakopidoku1','nakopidoku0'],
@@ -94,7 +94,6 @@ const visuals={
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
- if(p.id===14)return '<div class="thumb showcase art-14"><img loading="lazy" src="assets/matinee/0-0.webp" alt=""><img loading="lazy" src="assets/matinee/0-1.webp" alt=""></div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
  const media=art.map(name=>{
@@ -124,8 +123,8 @@ function caseBlocks(p){
     ['Персонажи|Characters',t('За образами обратились к детским утренникам. В костюмах сохранили узнаваемые детали — ушки на ободке, блестящую мишуру и варежки. Так у каждого титула появился свой герой.','Childhood holiday parties inspired the costumes. Headbands with ears, shiny tinsel and mittens gave each title its own character.')+gallery('25-2',t('От фотографий детских костюмов к персонажу для сториз.','From childhood costume references to a Stories character.'))],
     ['Подарки и задания|Gifts and tasks','<p>'+t('На старте каждому гостю давали один мешок, а подписчикам Tinkoff Pro — два. Следующие открывались за приглашения друзей и серии заданий. Одним из заданий было пожертвование в фонд. Всего можно было получить восемь или девять подарков и билет на денежный розыгрыш.','Guests started with one gift bag, or two with Tinkoff Pro. Inviting friends and completing sets of tasks unlocked more bags. One task was a charity donation. Each guest could receive eight or nine gifts and a ticket to the cash draw.')+'</p>'],
     ['Прототип|Prototype','<p>'+t('На главном экране Т-Банка нажмите на «Новогодний утренник». Листайте мешки пальцем или перетаскивайте мышью, чтобы выбрать подарок. Ниже можно поздравить друга и открыть задания на ёлочных игрушках.','Tap the New Year tile on the T-Bank home screen. Swipe or drag through the bags to choose a gift, then scroll down to invite a friend or open an ornament task. The prototype is in Russian.')+'</p>'+
-    '<iframe class="sweet-demo" loading="lazy" src="sweets.html?matinee&v=bags3" title="Новогодний утренник"></iframe>'+
-    '<p class="heart-note">'+t('Это демо. Приглашения и платежи не отправляются. Кнопка «Закрыть» возвращает на главный экран банка.','This demo sends no invitations or payments. Tap «Закрыть» to return to the bank.')+' <a target="_blank" rel="noopener" href="sweets.html?matinee&v=bags3">'+t('Открыть отдельно','Open prototype')+' ↗</a></p>'],
+    '<iframe class="sweet-demo" loading="lazy" src="sweets.html?matinee&v=bags4" title="Новогодний утренник"></iframe>'+
+    '<p class="heart-note">'+t('Это демо. Приглашения и платежи не отправляются. Кнопка «Закрыть» возвращает на главный экран банка.','This demo sends no invitations or payments. Tap «Закрыть» to return to the bank.')+' <a target="_blank" rel="noopener" href="sweets.html?matinee&v=bags4">'+t('Открыть отдельно','Open prototype')+' ↗</a></p>'],
     ['Итоги|Results',facts(p.metrics)],
     ['Что узнали|What we learned',t('В механике «Поздравь друга» подарок получали оба участника. Через такие приглашения на утренник пришли 782 976 друзей. Ещё проверили, чаще ли люди используют подарок, если выбирают его сами. Первые результаты поддержали эту гипотезу, но вывод пока предварительный.','Both friends received a gift when one invited the other. Invitations brought 782,976 friends to the party. Early results also suggested that letting people choose a gift increased redemption, though the finding was preliminary.')]
    );

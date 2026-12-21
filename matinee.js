@@ -77,8 +77,9 @@ function enableBagScroll(bags,items){
   const dots=document.createElement('div')
   dots.className='bag-dots'
   bags.after(dots)
-  const index=()=>Math.round(bags.scrollLeft/bags.clientWidth)
-  const slide=i=>bags.scrollTo({left:i*bags.clientWidth,behavior})
+  const stride=()=>bags.firstElementChild.getBoundingClientRect().width
+  const index=()=>Math.max(0,Math.min(items.length-1,Math.round(bags.scrollLeft/stride())))
+  const slide=i=>bags.scrollTo({left:i*stride(),behavior})
   const controls=items.map(([,label],i)=>button(dots,label+' · '+(i+1),31+i*9.5,0,9.5,11,()=>slide(i)))
   function sync(){
     if(!bags.clientWidth)return
@@ -87,7 +88,7 @@ function enableBagScroll(bags,items){
     current=visible
   }
   bags.addEventListener('scroll',sync)
-  bags.scrollLeft=current*bags.clientWidth
+  bags.scrollLeft=current*stride()
   sync()
   bags.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return
@@ -130,7 +131,7 @@ function enableBagScroll(bags,items){
     if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}
     blockClick=false
   },true)
-  return slide
+  return {slide,index}
 }
 function home(position=homeY){
   start(true)
@@ -148,11 +149,13 @@ function home(position=homeY){
   items.forEach(([id,label,open],i)=>{
     const claimed=gifts.has(i)
     const el=frame(bags,claimed?'1-0':id,claimed?'Полученный подарок':label)
-    button(el,claimed?'Что я получил':label,17,89,66,74,()=>{current=i;claimed?reward():open()})
-    if(i>0)button(el,'Предыдущий мешок',0,90,17,73,()=>slide(i-1))
-    if(i<items.length-1)button(el,'Следующий мешок',83,90,17,73,()=>slide(i+1))
+    button(el,claimed?'Что я получил':label,0,0,100,71,()=>{
+      if(i!==carousel.index())return carousel.slide(i)
+      current=i
+      claimed?reward():open()
+    })
   })
-  const slide=enableBagScroll(bags,items)
+  const carousel=enableBagScroll(bags,items)
   const tasks=frame(main,'17-0','Поздравьте друзей и выполните комбо заданий')
   tasks.className='tasks'
   // Coordinates below are relative to the portion of the long artboard below the carousel.

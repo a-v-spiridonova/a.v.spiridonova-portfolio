@@ -294,5 +294,3 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
 @media(max-width:700px){
  .files{min-height:calc(2 * clamp(56px,17vw,80px) + 12px + 4.6em);font-size:clamp(12px,3.85vw,17px)}
 }
-
-.reading .art-14 img:not(:only-child){border-radius:5% / 3%}
