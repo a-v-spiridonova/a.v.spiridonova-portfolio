@@ -19,5 +19,22 @@
   <img src="assets/sweets/bank-footer.webp" alt="Главная, платежи, город, чат, ещё">
 </div>
 <main aria-label="Секрет конфет"></main>
-<script src="sweets.js?v=recap5"></script>
+<script>
+const matinee=new URLSearchParams(location.search).has('matinee')
+const demo=document.createElement('script')
+demo.src=matinee?'matinee.js?v=2':'sweets.js?v=recap5'
+if(matinee){
+  const css=document.createElement('link')
+  css.rel='stylesheet'
+  css.href='matinee.css?v=2'
+  document.head.append(css)
+  document.title='Новогодний утренник · Прототип'
+  const tile=document.querySelector('.cookie')
+  tile.className='cookie holiday'
+  tile.ariaLabel='Новогодний утренник'
+  tile.innerHTML='Новогодний<br>утренник'
+  document.querySelector('main').ariaLabel='Новогодний утренник'
+}
+document.body.append(demo)
+</script>
 </html>

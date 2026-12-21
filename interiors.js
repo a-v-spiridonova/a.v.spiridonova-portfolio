@@ -6,7 +6,6 @@ const projects = [
  'Вместе с командой придумала механику мэтча с фондами. За основу взяли категории покупок клиента. Например, человеку, который часто покупает спортивный инвентарь, можно предложить фонд, оплачивающий детям занятия в секциях.|Developed a charity matching concept with the team. We used spending categories as a starting point. Someone who often buys sports equipment could discover a charity that pays for children’s sports classes.',
  [
   ['508 000|508,000','участников проекта|participants'],
-  ['16 023 403|16,023,403','рубля собрали для фондов|rubles raised for charities'],
   ['300 000|300,000','визитов|visits'],
   ['7,6%|7.6%','конверсия в пожертвование|donation conversion rate'],
   ['15 181|15,181','человек сделал пожертвование|people made a donation'],
@@ -21,7 +20,7 @@ const projects = [
  'Как превратить итоги года в приглашение на утренник?|How do you turn a year in review into a party invitation?',
  'В конце года клиенты видели в приложении, на что тратили деньги. Задача состояла в том, чтобы за этими цифрами человек узнал себя, захотел поделиться результатом с друзьями и вернулся за подарками.|The banking app showed customers their spending for the year. We wanted people to recognise themselves in the numbers, share their results with friends and return for gifts.',
  'Вместе с командой сториз разработала 23 титула и связала их с привычками клиентов. За траты на одежду и обувь можно было стать Котом в сапогах, за покупки в книжных — Хитрой лисичкой. Продумала путь от персональной истории до выбора подарка, приглашения друзей и участия в розыгрыше.|I developed 23 titles with the Stories team, matching characters to spending habits. Clothes and shoes could earn you Puss in Boots, while spending patterns the algorithm couldn’t decipher earned you the Clever Fox. I mapped the journey from a personal story to choosing a gift, inviting friends and entering the draw.',
- [['3 085 277|3,085,277','участников|participants'],['4 593 798|4,593,798','подарков выдали|gifts issued'],['782 976|782,976','друзей присоединились по приглашению|friends joined by invitation'],['3 426 154|3,426,154','выполненных заданий|tasks completed'],['4,8%|4.8%','средняя конверсия в использование подарка|average gift redemption rate'],['>116 млн ₽|>₽116M','оборот по всем предложениям|turnover across all offers'],['15 млн|15M','охват внутренних коммуникаций|people reached through internal channels'],['41 449 003 ₽|₽41,449,003','перевели на благотворительность|donated to charity']]],
+ [['3 085 277|3,085,277','участников|participants'],['4 593 798|4,593,798','подарков выдали|gifts issued'],['782 976|782,976','друзей присоединились по приглашению|friends joined by invitation'],['3 426 154|3,426,154','выполненных заданий|tasks completed'],['4,8%|4.8%','средняя конверсия в использование подарка|average gift redemption rate'],['15 млн|15M','охват внутренних коммуникаций|people reached through internal channels']]],
  [4,'Скиньте мяч|Pass the Ball','Грантовый конкурс|Grant programme',
  'Как детские мечты амбассадоров Т-Банка стали приглашением изменить свой двор|How the childhood dreams of T-Bank ambassadors invited people to reimagine their neighbourhoods',
  'Перед командой стояли три задачи — развивать ESG-направление Т-Банка, улучшить показатели бренда и повысить виральность кампании. Для этого нужна была история, которой люди захотят поделиться с друзьями и соседями.|T-Bank wanted to grow its ESG programme, improve brand metrics and inspire people to share the campaign with friends and neighbours.',
@@ -36,7 +35,7 @@ const projects = [
  'Как превратить итоги года в новогодний подарок, который открывают весь декабрь|How do you turn a year in review into a gift that lasts all December?',
  'В декабре 2024 года Т-Банк объединил новогодние предложения разных команд в одном адвент-календаре. Хотелось, чтобы клиенты возвращались за следующей конфетой и делились с друзьями тем, что нашли под фантиком.|In December 2024, T-Bank brought holiday offers from across the bank into one advent calendar. We wanted people to come back for the next sweet and share what they found inside.',
  'Руководила запуском проекта. Вместе с командой собрала предложения банка и партнёров в набор из 25 конфет. Для каждой связали три вещи — название, личную статистику за год и подарок. Например, под фантиком «Крабовых спинок» можно было узнать, сколько потратил в ресторанах, и выбрать бонус.|I led the launch. Together with the team, I brought bank and partner offers into a box of 25 sweets. Each linked a playful name to a personal highlight and a gift. Unwrapping Crab Backs, for example, revealed annual restaurant spending and a choice of rewards.',
- [['2 401 002|2,401,002','участника|participants'],['17,96 млн|17.96M','открытых конфет|sweets opened'],['402 470|402,470','участников открыли все 25 конфет (16,76%)|participants opened all 25 sweets (16.76%)'],['32,5 млн ₽|₽32.5M','собрали на благотворительность через «Одинокую карамельку»|raised for charity through Lonely Caramel']], '#660936','#ffd4e1'],
+ [['2 401 002|2,401,002','участника|participants'],['17,96 млн|17.96M','открытых конфет|sweets opened'],['402 470|402,470','участников открыли все 25 конфет (16,76%)|participants opened all 25 sweets (16.76%)']], '#660936','#ffd4e1'],
  [0,'Призополия|Prizopoly','Сезонная игра|Seasonal game',
  'Один сезон для нескольких продуктов банка|A shared season for multiple bank products',
  'Нужно было связать карту, лиги и бонусы с заданиями партнёров. У каждого сервиса была своя цель, а клиенту нужен был один понятный маршрут.|We had to connect the map, leagues and bonuses to partner missions. Each service had its own goal, while customers needed one coherent journey.',
@@ -45,7 +44,7 @@ const projects = [
  [8,'Saving Challenge','Накопления|Savings',
  'Как помочь клиентам регулярно откладывать деньги|Helping customers save regularly',
  'После первого пополнения Инвесткопилки клиенту нужен понятный план на следующую неделю. Мы хотели сделать прогресс видимым.|After a first deposit, customers needed a clear plan for the following week. We wanted to make progress visible.',
- 'Запустила с командой программу накоплений на 21 неделю. Выбрали простой шаг — начать со 100 рублей и каждую неделю прибавлять ещё 100. Чтобы не приходилось помнить о каждом взносе, предусмотрели автоматическое пополнение.|Launched a 21-week savings programme with the team. Participants started at 100 roubles and added another 100 each week. Automatic deposits helped them follow the plan.',
+ 'Запустила с командой программу накоплений на 21 неделю. Каждую неделю взнос увеличивался на один и тот же шаг. Чтобы не приходилось помнить о каждом взносе, предусмотрели автоматическое пополнение.|Launched a 21-week savings programme with the team. Contributions increased by a fixed amount each week. Automatic deposits helped them follow the plan.',
  [['849 474|849,474','участника|participants'],['21','неделя программы|weeks in the programme']], '#153c31','#c5f3d9','tinkoff-saving-challenge-formirovanie-finansovoy-privychki-polzovateley-i-prodvizhenie-investkopilki'],
  [10,'Спейс-Инвесторс|Space Investors','Т-Инвестиции · Котлетка|T-Investments · Kotletka',
  'Как познакомить с Т-Инвестициями через игру, в которой кристаллы начинают расти сами|Introducing T-Investments through a game that earns crystals on its own',
@@ -121,8 +120,12 @@ function caseBlocks(p){
    const gallery=(key,caption)=>'<div class="story-gallery"><figure><button class="frame"><img loading="lazy" src="assets/matinee/'+key+'.webp" alt="'+caption+'"></button><figcaption>'+caption+'</figcaption></figure></div>';
    blocks[1][1]+=gallery('titles',t('Четыре из 23 титулов. Из сториз по кнопке «Получить подарок» гости попадали на утренник.','Four of the 23 titles. The gift button in Stories took guests to the party.'));
    blocks.push(
+    ['Референсы|References',t('Вспоминали, как перед Новым годом доставали коробку со старыми ёлочными игрушками. Оттуда на экран попали стеклянный грибок, полосатая юла и шишка. В приложении из них собрали тройки. Каждая игрушка обозначала задание, а за всю тройку открывался мешок с подарками.','We took inspiration from boxes of vintage Christmas ornaments. A glass mushroom, a striped spinning top and a pine cone found their way into the app. Each ornament represented a task. Completing a set of three unlocked a gift bag.')+gallery('25-0',t('Фотографии с утренников, старые открытки и ёлочные украшения из детства.','Childhood holiday parties, vintage postcards and ornaments.'))+gallery('25-1',t('Плёночное зерно, узкие буквы и цветные блики стали основой графики утренника.','Film grain, condensed lettering and colourful reflections shaped the visual style.'))],
     ['Персонажи|Characters',t('За образами обратились к детским утренникам. В костюмах сохранили узнаваемые детали — ушки на ободке, блестящую мишуру и варежки. Так у каждого титула появился свой герой.','Childhood holiday parties inspired the costumes. Headbands with ears, shiny tinsel and mittens gave each title its own character.')+gallery('25-2',t('От фотографий детских костюмов к персонажу для сториз.','From childhood costume references to a Stories character.'))],
-    ['Подарки и задания|Gifts and tasks','<p>'+t('На старте каждому гостю давали один мешок, а подписчикам Tinkoff Pro — два. Следующие открывались за приглашения друзей и серии заданий. Одним из заданий было пожертвование в фонд. Всего можно было получить восемь или девять подарков и билет на денежный розыгрыш.','Guests started with one gift bag, or two with Tinkoff Pro. Inviting friends and completing sets of tasks unlocked more bags. One task was a charity donation. Each guest could receive eight or nine gifts and a ticket to the cash draw.')+'</p><p>'+t('Выберите сценарий и листайте экраны свайпом или стрелками. Это макеты, все действия демонстрационные.','Choose a scenario and swipe or use the arrows. These are demo screens in Russian.')+'</p><matinee-flow></matinee-flow>'],
+    ['Подарки и задания|Gifts and tasks','<p>'+t('На старте каждому гостю давали один мешок, а подписчикам Tinkoff Pro — два. Следующие открывались за приглашения друзей и серии заданий. Одним из заданий было пожертвование в фонд. Всего можно было получить восемь или девять подарков и билет на денежный розыгрыш.','Guests started with one gift bag, or two with Tinkoff Pro. Inviting friends and completing sets of tasks unlocked more bags. One task was a charity donation. Each guest could receive eight or nine gifts and a ticket to the cash draw.')+'</p>'],
+    ['Прототип|Prototype','<p>'+t('На главном экране Т-Банка нажмите на «Новогодний утренник». Листайте мешки вбок, чтобы выбрать подарок. Ниже можно поздравить друга и открыть задания на ёлочных игрушках.','Tap the New Year tile on the T-Bank home screen. Swipe through the bags to choose a gift, then scroll down to invite a friend or open an ornament task. The prototype is in Russian.')+'</p>'+
+    '<iframe class="sweet-demo" loading="lazy" src="sweets.html?matinee&v=2" title="Новогодний утренник"></iframe>'+
+    '<p class="heart-note">'+t('Это демо. Приглашения и платежи не отправляются. Кнопка «Закрыть» возвращает на главный экран банка.','This demo sends no invitations or payments. Tap «Закрыть» to return to the bank.')+' <a target="_blank" rel="noopener" href="sweets.html?matinee&v=2">'+t('Открыть отдельно','Open prototype')+' ↗</a></p>'],
     ['Итоги|Results',facts(p.metrics)],
     ['Что узнали|What we learned',t('В механике «Поздравь друга» подарок получали оба участника. Через такие приглашения на утренник пришли 782 976 друзей. Ещё проверили, чаще ли люди используют подарок, если выбирают его сами. Первые результаты поддержали эту гипотезу, но вывод пока предварительный.','Both friends received a gift when one invited the other. Invitations brought 782,976 friends to the party. Early results also suggested that letting people choose a gift increased redemption, though the finding was preliminary.')]
    );
@@ -287,9 +290,9 @@ const walkthroughs={
  ['@magic0','Первый сезон · «Магия отпуска»|Season one · Vacation Magic'],
  ['@fairytale0','Второй сезон · «Бегущий по сказке»|Season two · Fairytale Runner']],
  8:[
- ['=100 ₽','Первая неделя. С этой суммы начинается привычка откладывать.|Week one. Start with a small deposit.'],
- ['=200 ₽','Вторая неделя. Взнос вырастает на 100 ₽. Шаг повторяется каждую неделю.|Week two. Increase the deposit by 100 roubles each week.'],
- ['=23 100 ₽','За 21 неделю столько составят взносы без учёта доходности.|Total contributions over 21 weeks, excluding returns.']]
+ ['=01','На первой неделе участник делает первый взнос.|Participants make their first deposit in week one.'],
+ ['=02','Со второй недели взнос растёт на один и тот же шаг. Можно подключить автопополнение.|From week two the deposit increases by a fixed amount. Participants can automate deposits.'],
+ ['=21','Последний взнос завершает программу. Участник видит итог своих накоплений.|The final deposit completes the challenge and participants see their savings.']]
 };
 function walkthrough(id){
  const frames=walkthroughs[id];
@@ -297,7 +300,7 @@ function walkthrough(id){
  return '<div class="walk '+layout+'">'+frames.map(([key,caption],i)=>{
  const title=tr(caption);
  const url=key.startsWith('@')?'assets/projects/'+key.slice(1)+'.webp':'assets/steps/'+key;
- const visual=key.startsWith('=')?'<div class="diagram"><small>'+t('Схема','Diagram')+'</small><b>'+tr(key.slice(1))+'</b></div>':
+ const visual=key.startsWith('=')?'<div class="diagram"><small>'+t('Неделя','Week')+'</small><b>'+tr(key.slice(1))+'</b></div>':
  '<button type="button" class="frame" aria-label="'+t('Увеличить изображение ','Enlarge image ')+(i+1)+'">'+projectScreen(url,title)+'<span aria-hidden="true">＋</span></button>';
  return '<figure>'+visual+'<figcaption>'+title+'</figcaption></figure>';
  }).join('')+'</div>';

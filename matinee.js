@@ -1,72 +1,189 @@
-class MatineeFlow extends HTMLElement {
- connectedCallback(){
-  const paths=[
-   ['Первый подарок|First gift','0-0 10-1 10-2 10-5 14-1 1-0','Откройте мешок, выберите подарок и заберите его. Полученный подарок останется в карусели.|Open the bag, choose a gift and claim it. Your gift stays in the carousel.'],
-   ['Секретный мешок|Mystery bag','0-1 13-0 13-1 13-4','В секретном мешке видны все возможные призы. Какой достанется, решает случай.|The bag shows all possible prizes. One is drawn at random.'],
-   ['Подписка Pro|Pro subscription','2-1 16-0 10-2 14-1','С подпиской Pro на старте открывается второй мешок.|Pro subscribers start with a second bag.'],
-   ['Поздравить друга|Invite a friend','17-0 18-1 18-2 17-3','Прокрутите экран до саней. Когда друг открывает приглашение и заходит в проект, оба получают подарок.|Scroll to the sleigh. When a friend joins through an invitation, both receive a gift.'],
-   ['Комбо заданий|Task bundles','19-1 22-1 22-3 19-3 20-1 21-1','Три ёлочные игрушки обозначают три задания. За полный набор открывается ещё один мешок.|Three ornaments represent three tasks. Completing a set unlocks another bag.'],
-   ['Розыгрыш|Prize draw','0-4 15-0 15-1','Звезда открывает условия розыгрыша. После выполнения заданий здесь появляется номер билета.|The star reveals the draw rules. Complete the tasks to see your ticket number.'],
-   ['Если связь прервалась|Recovery','10-7 10-6 10-1 10-2 10-4 10-2 10-5','При ошибке загрузки можно обновить список. Если подарок не получилось забрать, выбор сохраняется.|Retry loading the list. If claiming fails, the selected gift stays checked.']
-  ].map(([label,ids,caption])=>({label:tr(label),ids:ids.split(' '),caption:tr(caption)}))
-  this.innerHTML='<div class="ny-controls"><div class="ny-paths">'+paths.map(({label},i)=>'<button data-path="'+i+'">'+label+'</button>').join('')+'</div><p></p><div class="ny-arrows"><button aria-label="'+t('Назад','Back')+'">←</button><output></output><button aria-label="'+t('Далее','Next')+'">→</button></div></div><div class="ny-phone"><figure><button class="frame"><img alt=""></button><figcaption hidden></figcaption></figure></div>'
-  const phone=this.querySelector('.ny-phone'),figure=this.querySelector('figure'),buttons=[...this.querySelectorAll('[data-path]')]
-  const [prev,next]=this.querySelectorAll('.ny-arrows button')
-  let path=0,step=0,request=0
-  const url=id=>'assets/matinee/'+id+'.webp'
-  const show=async(i,j)=>{
-   const {label,ids,caption}=paths[i],id=ids[j],token=++request
-   path=i;step=j
-   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
-   const strip=buttons[i].parentElement
-   if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=buttons[i].offsetLeft-(strip.clientWidth-buttons[i].offsetWidth)/2
-   this.querySelector('p').textContent=caption
-   this.querySelector('output').textContent=(j+1)+' / '+ids.length
-   const image=new Image()
-   image.alt=label+' · '+(j+1)+' / '+ids.length
-   image.src=url(id)
-   await image.decode().catch(()=>{})
-   if(request!==token)return
-   figure.querySelector('img').replaceWith(image)
-   figure.querySelector('figcaption').textContent=image.alt
-   phone.scrollTop=0
-   phone.classList.toggle('ny-short',image.naturalHeight/image.naturalWidth<1.6)
-   if(ids[j+1])new Image().src=url(ids[j+1])
-  }
-  function move(delta){
-   const count=paths[path].ids.length
-   if(step+delta>=count)show((path+1)%paths.length,0)
-   else if(step+delta<0){const i=(path+paths.length-1)%paths.length;show(i,paths[i].ids.length-1)}
-   else show(path,step+delta)
-  }
-  buttons.forEach((b,i)=>b.onclick=()=>show(i,0))
-  prev.onclick=()=>move(-1)
-  next.onclick=()=>move(1)
-  this.onkeydown=e=>{
-   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
-  }
-  let start
-  phone.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
-  phone.ontouchend=e=>{
-   if(!start)return
-   const end=e.changedTouches[0],dx=end.clientX-start.clientX
-   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5)move(dx<0?1:-1)
-   start=null
-  }
-  figure.onclick=e=>{
-   if(!e.detail)return
-   const r=figure.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
-   const id=paths[path].ids[step]
-   if(id==='17-0'&&y<.025)show(0,0)
-   else if(id!=='17-0'&&y<.15&&x<.34)show(0,0)
-   else if(y<.27&&x<.21&&step)move(-1)
-   else if(id==='17-0'&&y>.46)show(4,0)
-   else if(id==='17-0'&&y<.2)show(0,1)
-   else if(y>.52||id==='17-0'||id==='10-6')move(1)
-   else return
-   e.stopPropagation()
-  }
-  show(0,0)
- }
+const main=document.querySelector('main')
+const bank=document.querySelector('.bank')
+const entry=bank.querySelector('.cookie')
+const asset=id=>'assets/matinee/'+id+'.webp'
+const done=new Set(), gifts=new Set()
+const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+let current=0, homeY=0, timer, isHome=false
+function button(parent,label,x,y,w,h,action){
+  const b=document.createElement('button')
+  b.ariaLabel=label
+  b.style.cssText=`left:${x}%;top:${y}cqw;width:${w}%;height:${h}cqw`
+  b.onclick=action
+  parent.append(b)
+  return b
 }
-customElements.define('matinee-flow',MatineeFlow)
+function reset(){
+  clearTimeout(timer)
+  main.replaceChildren()
+  main.classList.remove('enter')
+  scrollTo(0,0)
+}
+function closeView(){
+  reset()
+  bank.hidden=false
+  entry.focus({preventScroll:true})
+  scrollTo(0,0)
+}
+function start(homeScreen){
+  if(isHome&&!homeScreen) homeY=scrollY/main.clientWidth
+  isHome=homeScreen
+  reset()
+  const top=document.createElement('div')
+  top.className='webtop'
+  main.append(top)
+  button(top,'Закрыть',0,14,32,14,closeView)
+}
+function frame(parent,id,label){
+  const el=document.createElement('section')
+  const pic=new Image()
+  pic.width=655
+  pic.height=id==='17-0'?5845:1172
+  pic.alt=label
+  pic.onerror=()=>{
+    if(!el.isConnected)return
+    const retry=button(el,'Обновить',8,60,84,17,()=>{
+      retry.remove()
+      pic.src=asset(id)
+    })
+    retry.className='retry'
+    retry.textContent='Не удалось загрузить. Обновить'
+  }
+  pic.src=asset(id)
+  el.append(pic)
+  parent.append(el)
+  return el
+}
+function notice(message){
+  const note=document.createElement('div')
+  note.className='notice'
+  note.role='status'
+  note.textContent=message
+  main.querySelector('.notice')?.remove()
+  main.append(note)
+  setTimeout(()=>note.remove(),2100)
+}
+function page(id,title){
+  start(false)
+  const el=frame(main,id,title)
+  button(el,'Назад',0,28,21,19,()=>home())
+  return el
+}
+function bottom(el,label,action){return button(el,label,6,159,88,19,action)}
+function completeGroup(group){
+  return [0,1,2].every(j=>done.has(group*3+j))
+}
+function home(position=homeY){
+  start(true)
+  const bags=document.createElement('div')
+  bags.className='bags'
+  main.append(bags)
+  const items=[
+   ['0-0','Открыть мешок',()=>choose(false)],
+   ['0-1','Секретный мешок',secret],
+   ['2-1','Открыть мешок Pro',()=>choose(true)],
+   ['0-4','Розыгрыш',draw]
+  ]
+  function slide(i){bags.scrollTo({left:i*bags.clientWidth,behavior})}
+  items.forEach(([id,label,open],i)=>{
+    const claimed=gifts.has(i)
+    const el=frame(bags,claimed?'1-0':id,claimed?'Полученный подарок':label)
+    button(el,claimed?'Что я получил':label,17,89,66,74,()=>{current=i;claimed?reward():open()})
+    if(i>0)button(el,'Предыдущий мешок',0,90,17,73,()=>slide(i-1))
+    if(i<items.length-1)button(el,'Следующий мешок',83,90,17,73,()=>slide(i+1))
+    items.forEach(([,name],k)=>button(el,name+' · '+(k+1),31+k*9.5,163,9.5,11,()=>slide(k)))
+  })
+  bags.scrollLeft=current*bags.clientWidth
+  const tasks=frame(main,'17-0','Поздравьте друзей и выполните комбо заданий')
+  tasks.className='tasks'
+  // Coordinates below are relative to the portion of the long artboard below the carousel.
+  for(let i=0;i<2;i++){
+    const key='friend'+i
+    const b=button(tasks,'Поздравить друга '+(i+1),8,122+i*34,84,31,()=>{
+      done.add(key)
+      mark(b,'Поздравить друга')
+      notice('Друг принял приглашение. Секретный мешок открыт!')
+    })
+    if(done.has(key))mark(b,'Поздравить друга')
+  }
+  button(tasks,'Обновить статус',20,189,60,13,()=>notice(unlocked()?'Секретный мешок открыт':'Поздравьте друга или выполните три задания'))
+  const taskIds=['22-2','22-1','23-0','23-0','23-1','23-2','24-0','24-1','24-2']
+  ;[300,445,616].forEach((y,group)=>{
+    let count=0
+    for(let i=0;i<3;i++){
+      const index=3*group+i
+      const b=button(tasks,'Задание '+(index+1),8,y+23.4*i,84,21,()=>task(index,taskIds[index]))
+      if(done.has(index)){count++;mark(b,'Совершить новогоднее чудо')}
+    }
+    const progress=button(tasks,'Прогресс '+(group+1),24,y+70,52,10,()=>count===3?secret():notice('Выполнено '+count+' из 3'))
+    progress.className='progress'
+    progress.textContent=count===3?'Открыть мешок →':count+' / 3 выполнено'
+  })
+  scrollTo(0,position*main.clientWidth)
+}
+function mark(b,title){
+  b.className='done'
+  b.textContent=title
+  b.ariaLabel=title+' — выполнено'
+}
+function unlocked(){return done.has('friend0')||done.has('friend1')||[0,1,2].some(completeGroup)}
+function task(index,id){
+  const el=page(id,'Совершите новогоднее чудо')
+  const finish=()=>{
+    done.add(index)
+    home()
+    notice(completeGroup(Math.floor(index/3))?'Все три задания выполнены. Мешок открыт!':'Задание выполнено в демо')
+  }
+  if(done.has(index)){
+    mark(button(el,'Выполнено',7,157,86,20,()=>home()),'На главную')
+  }else bottom(el,'Перейти в приложение',finish)
+}
+function choose(pro){
+  const el=page(pro?'16-0':'10-1','Вытягивайте подарок')
+  let selectedGift=false
+  const claim=bottom(el,'Забрать подарок',()=>grant('10-3'))
+  claim.disabled=true
+  button(el,'Выбрать подарок',8,103,84,56,()=>{
+    if(selectedGift)return
+    selectedGift=true
+    if(pro){
+      const selected=new Image()
+      selected.src=asset('10-2')
+      selected.style='position:absolute;inset:0;clip-path:inset(48% 0 0)'
+      selected.alt=''
+      el.append(selected)
+    }else el.firstChild.src=asset('10-2')
+    claim.disabled=false
+  })
+}
+function grant(id){
+  gifts.add(current)
+  page(id,'Получение подарка')
+  timer=setTimeout(reward,650)
+}
+function reward(){
+  const el=page('14-1','Подарок активен')
+  bottom(el,'Перейти в продукт',()=>{home(0);notice('Подарок получен. Переход в продукт доступен в банке')})
+}
+function secret(){
+  current=1
+  if(gifts.has(1))return reward()
+  const available=unlocked()
+  const el=page(available?'13-1':'13-0','Секретный мешок')
+  if(available)bottom(el,'Вытянуть секретный подарок',()=>grant('13-4'))
+  else bottom(el,'Пойду выполнять задания',()=>home(1.46))
+}
+function draw(){
+  const el=page(unlocked()?'15-1':'15-0','Розыгрыш')
+  bottom(el,unlocked()?'Вернуться на главную':'Пойду выполнять задания',()=>home(unlocked()?0:1.46))
+}
+entry.onclick=e=>{
+  done.clear();gifts.clear();current=0;homeY=0
+  bank.hidden=true
+  home(0)
+  main.classList.add('enter')
+  if(!e.detail)main.querySelector('button').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&bank.hidden)closeView()
+})
