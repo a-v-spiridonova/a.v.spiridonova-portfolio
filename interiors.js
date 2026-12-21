@@ -78,7 +78,8 @@ const allProjects = [
  [['3 млн|3M','участников|participants'],['36 млн|36M','сессий|sessions'],['6,8 млн|6.8M','призов|prizes']], '#243fa0','#e8f0ff']
 ].map(([id,title,format,question,task,role,metrics,bg,ink,url])=>({id,title,format,question,task,role,metrics,bg,ink,url}));
 const sections=[
- ['Спецпроекты и кампании|Special projects and campaigns',[13,14,4,16,7,5]],
+ ['Избранное|Selected work',[4,13,7,5]],
+ ['Спецпроекты и кампании|Special projects and campaigns',[14,16]],
  ['Финансовые сервисы|Financial services',[8,10,9]],
  ['Игры и развлечения|Games and entertainment',[0,3]]
 ];
@@ -108,10 +109,10 @@ function cover(p){
 }
 function cases(){
  const controls='<div class="controls"><span>'+projects.length+t(' проектов',' projects')+'</span><div class="switch">'+[t('Сетка','Grid'),t('Список','List')].map((s,i)=>'<button data-layout="'+i+'" aria-pressed="'+(Number(list)===i)+'" class="'+(Number(list)===i?'active':'')+'">'+s+'</button>').join('')+'</div></div>';
- return heading(t('Кейсы','Cases'))+controls+sections.map(([label,ids])=>
+ return heading(t('Кейсы','Cases'))+studioLink()+controls+sections.map(([label,ids])=>
  '<section class="collection"><h2>'+tr(label)+'</h2><div class="grid '+(list?'list':'')+'">'+ids.map(id=>{
  const p=projects.find(item=>item.id===id);
- return '<a class="entry" href="#/cases/'+p.id+'">'+cover(p)+'<div><h3>'+tr(p.title)+'</h3><span class="meta">'+tr(p.format)+'</span></div></a>';
+ return '<a class="entry" href="#/cases/'+p.id+'">'+cover(p)+'<div><h3>'+tr(p.title)+'</h3><span class="meta">'+tr(projectNotes[id][0])+'</span></div></a>';
  }).join('')+'</div></section>').join('');
 }
 function caseBlocks(p){
@@ -148,10 +149,10 @@ function caseBlocks(p){
     '<heart-demo></heart-demo><p class="heart-note">'+t('Демонстрация на вымышленных данных. Названия фондов условные. Вход в банк и списание денег не происходят.','This demo uses fictional charities and sample spending data. No bank login or payments are involved.')+'</p>']);
    blocks.push(['Механика подбора|Matching logic',
     '<p>'+t('В подборку попадают три фонда. В прототипе мы упорядочили карточки по частоте покупок за месяц. На каждой объясняем, как привычные траты связаны с направлением помощи. Клиент листает карточки по горизонтали, читает о работе фонда и сам решает, с кем случился мэтч.','The prototype ranks three cards by monthly purchase frequency. Each explains the connection between a purchase and a cause. People swipe between them, read about each charity and decide which one feels like a match.')+'</p><p>'+t('Если подборка не подошла, в каталоге можно выбрать направление и тип помощи. Оба пути ведут к карточке фонда и настройке пожертвования.','The catalogue offers a second route through causes and types of assistance. Both paths lead to a charity profile and donation settings.')+'</p>']);
-   blocks.push(['Итоги|Results',facts(p.metrics)]);
+   blocks.push(['Итоги|Results',facts(p.metrics)+'<p>'+t('Участники и визиты — разные показатели отчёта. Из него нельзя определить, от какой аудитории рассчитана конверсия в пожертвование.','Participants and visits were reported separately. The report does not specify the denominator for donation conversion.')+'</p>']);
    return blocks;
  }
- const label=p.id===10?'Материалы кампании|Campaign assets':p.id===8?'Схема участия|Participation steps':'Как это работает|How it works';
+ const label=p.id===10?'Материалы кампании|Campaign assets':'Как это работает|How it works';
  if(p.id===10){
    blocks.push(['Выбор игрока|Player choice',satelliteExample()]);
    blocks.push(['Лиги и задания|Leagues and tasks',t('Место в лиге зависело от того, сколько кристаллов приносили улучшения за час. Каждую неделю игроки соревновались в группах по 50 человек. Путь от бронзовой лиги до алмазной проходил через четыре ступени. Дополнительные кристаллы можно было заработать в головоломке, отыскав среди букв биржевой код компании.','League standings depended on how many crystals the equipment produced per hour. Players competed in weekly groups of 50 across four tiers, from Bronze to Diamond. A word puzzle offered another way to earn crystals by finding a company’s stock ticker in a grid of letters.')]);
@@ -220,10 +221,14 @@ function caseBlocks(p){
    return blocks;
  }
  if(p.id===7){
-   blocks.push(['Целевые KPI|Campaign targets',facts(p.metrics)+'<p>'+t('Ещё одна цель — чтобы люди чаще отмечали поддержку культурных и социальных проектов и технологичность банка.','The campaign also aimed to strengthen perceptions of the bank as technologically advanced and supportive of cultural and social projects.')+'</p>'])
+   blocks.push(['Итоги квеста|Quest results',facts([
+     ['2,28 млн|2.28M','посетителей|visitors'],['929 509|929,509','участников|participants'],
+     ['176 983|176,983','активных участников за день|daily active users'],['1,75 млн|1.75M','выполненных заданий|completed tasks']
+   ])+intro('У квеста была и продуктовая цель. По заданиям участники открыли 8 575 накопительных счетов и 5 220 Инвесткопилок.|The quest also had a product goal. Participants opened 8,575 savings accounts and 5,220 Investkopilka accounts through missions.')],
+   ['Цели кампании|Campaign targets',facts(p.metrics)+intro('По плану в квесте должен был поучаствовать как минимум миллион человек. Фактически присоединились 929 509. По охвату указан только план.|The quest targeted at least a million participants and reached 929,509. Only the target is available for campaign reach.')]);
    return blocks
  }
- blocks.push([p.id===10?'Итоги двух проектов|Combined results':p.id===0?'Показатели отдельного сезона|Individual season results':'Итоги|Results',(p.id===10?'<p class="preface">'+t('Суммарные результаты «Спейс-Инвесторс» и ','Combined figures for Space Investors and ')+'<a href="#/cases/8"><u>Saving Challenge</u></a>.</p>':'')+facts(p.metrics)]);
+ blocks.push([p.id===10?'Итоги двух проектов|Combined results':p.id===0?'Сезон 2025 года|2025 season':'Итоги|Results',(p.id===10?'<p class="preface">'+t('Суммарные результаты «Спейс-Инвесторс» и ','Combined figures for Space Investors and ')+'<a href="#/cases/8"><u>Saving Challenge</u></a>.</p>':'')+facts(p.metrics)]);
  return blocks;
 }
 
@@ -266,11 +271,13 @@ function yardStory(p){
 function caseInterior(p){
  const next=projects[(projects.indexOf(p)+1)%projects.length];
  const blocks=caseBlocks(p);
- const menu='<nav><a href="#/cases" aria-label="'+t('Все кейсы','All cases')+'">←<span>'+t('Все кейсы','All cases')+'</span></a>'+blocks.map(([label],j)=>'<button data-jump="'+j+'">'+tr(label)+'</button>').join('')+'</nav>';
+ if(projectInsights[p.id])blocks.push(['Что показал запуск|What the launch showed',tr(projectInsights[p.id])]);
+ if([5,14].includes(p.id))blocks.push(seasonComparison(p.id));
+ const menu=readingMenu(blocks,'#/cases',t('Все кейсы','All cases'));
  const source=p.id===3?'<p class="source"><a href="https://www.tbank.ru/finance/blog/vacation-magic/">'+t('Магия отпуска','Vacation Magic')+' ↗</a> · <a href="'+p.url+'">'+t('Бегущий по сказке','Fairytale Runner')+' ↗</a></p>':p.url?'<p class="source"><a href="'+(p.url.startsWith('https')?p.url:'https://www.gamification-now.ru/cases/'+p.url)+'">'+(p.url.startsWith('https')?(p.id===4?t('Итоги конкурса 2024 года','2024 contest results'):t('О проекте','Project background')):'Gamification Now!')+' ↗</a></p>':'';
- return '<div class="reading">'+menu+'<article><small>'+tr(p.format)+'</small>'+heading(tr(p.title))+intro(p.question)+(p.id===4?yardOverview():'')+cover(p)+
- blocks.map(([label,body],j)=>'<section id="part-'+j+'"><small>'+tr(label)+'</small><div>'+body+'</div></section>').join('')+source+
- '<a class="next" href="#/cases/'+next.id+'">'+t('Далее — ','Next — ')+tr(next.title)+' →</a></article></div>';
+ return '<div class="reading">'+menu+'<article><small>'+tr(p.format)+'</small>'+heading(tr(p.title))+intro(p.question)+(p.id===4?yardOverview():credits(p))+cover(p)+
+ chapters(blocks)+source+
+ '<a class="case-next" href="#/cases/'+next.id+'">'+cover(next)+'<span><small>'+t('Следующий проект','Next project')+'</small>'+tr(next.title)+' →</span></a></article></div>';
 }
 
 const walkthroughs={
@@ -450,11 +457,13 @@ function savingStory(p){
  return [
   ['Как менялся календарь|Designing the calendar',
    '<p>'+t('В сезоне 2023 года у каждой из 15 недель был свой цвет. Вместе они складывались в спираль. В версии на 16 недель разложили те же цвета по сетке 4 × 4. Теперь у каждой недели есть номер, а у выполненного задания — галочка.','In the 2023 season, each of the 15 weeks had its own colour in a spiral. In the 16-week version, the colours formed a four-by-four grid. Each week got a number and each completed task a check mark.')+'</p>'+
+   '<div class="calendar-history">'+[['spiral','15 недель · 2023|15 weeks · 2023'],['weeks','16 недель · прототип|16 weeks · prototype']].map(([img,caption])=>'<figure><img src="assets/saving/'+img+'.png" alt=""><figcaption>'+tr(caption)+'</figcaption></figure>').join('')+'</div>'],
+  ['Состояния копилки|Account states',
    '<div class="story-gallery portrait savings-states">'+states.map(([key,text])=>`<figure><button class="frame" aria-label="${t('Увеличить','Enlarge')}"><img loading="lazy" src="assets/saving/${key}.png" alt="${tr(text)}"></button><figcaption>${tr(text)}</figcaption></figure>`).join('')+'</div>'],
   ['Мобильный прототип|Mobile prototype',
    '<p>'+t('Откройте Saving Challenge на главной банка. Попробуйте внести часть суммы, а затем пополните копилку до цели. В демо можно перейти к следующей неделе сразу.','Open Saving Challenge on the bank home screen. Make a partial deposit, reach your target, then advance straight to the next week.')+'</p>'+
    '<iframe class="sweet-demo saving-demo" src="sweets.html?saving" loading="lazy" title="Saving Challenge"></iframe><p class="heart-note">'+t('Версия на 16 недель. Все операции в прототипе условные.','16-week version. All transactions are simulated.')+'</p>'],
-  ['Сезон 2023 года|2023 season',facts(p.metrics)],
+  ['Сезон 2023 года · первые семь недель|First seven weeks of the 2023 season',facts(p.metrics)],
   ['Участники по неделям|Weekly participants',
    '<div class="saving-chart">'+weekly.map((n,i)=>`<div><span>${t('Неделя','Week')} ${i+1}</span><i style="width:${100*n/weekly[0]}%"></i><b>${n.toLocaleString(en?'en-US':'ru-RU')}</b></div>`).join('')+'</div><p>'+
    t('Самый заметный спад пришёлся на переход от первого взноса ко второму. На второй неделе участвовало вдвое меньше людей, чем на первой.','The biggest drop came between the first and second deposits. Week two had half as many participants as week one.')+'</p>']

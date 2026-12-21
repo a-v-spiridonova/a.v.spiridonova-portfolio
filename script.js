@@ -31,11 +31,12 @@ function desktop() {
   const title = t('Саша Спиридонова — руководитель креативной студии Т‑Банка',
     'Sasha Spiridonova — Head of Creative Studio at T-Bank');
   return '<section class="desk"><div class="left"><h1>' + title +
-    '</h1><div class="files">' + tabs.map(folder).join('') + '</div></div>' +
+    '</h1><p class="lead-copy">'+t('Собираю команды, развиваю тимлидов и запускаю проекты на пересечении бренда, продукта и культуры.','I build teams, develop design leads and launch projects across brand, product and culture.')+'</p><div class="lead-scale">'+facts(leadership)+studioLink()+'</div><div class="files">' + tabs.map(folder).join('') + '</div></div>' +
     peonyPoster() + '</section>';
 }
 const heading = text => '<h1>'+text+'</h1>';
 function content(id,n){
+  if(id==='experience'&&n==='studio')return studioStory();
   if(id!=='cases')return interiors(id);
   const caseId=n==='15'?'3':n; // Legacy Vacation Magic link
   const project=projects.find(p=>String(p.id)===caseId);
@@ -43,8 +44,9 @@ function content(id,n){
 }
 let restoreDesktop;
 window.addEventListener("resize",()=>restoreDesktop?.());
-let stopPeony;
+let stopPeony,stopReading;
 function render(){
+  stopReading?.();
   stopPeony?.();
   const [,id,n]=location.hash.split('/');
   if(id==='cv'){
@@ -57,6 +59,7 @@ function render(){
   }
   const tab=tabs.find(item=>item[0]===id);
   screen.innerHTML=tab?'<section class="window"><header class="bar"><a class="close" href="#/" aria-label="'+t('На рабочий стол','To desktop')+'"><span>×</span></a>'+t(tab[1],tab[2])+'</header><div class="inside" data-page="'+id+'">'+content(id,n)+'</div></section>':desktop();
+  stopReading = trackReading();
   stopPeony = animatePeony(screen.querySelector("button.peony-poster"));
   restoreDesktop = enableDesktopDrag(screen.querySelector(".files"));
   document.documentElement.lang=en?'en':'ru';
@@ -85,7 +88,13 @@ screen.addEventListener('click',e=>{
 zoom.onclick=e=>{if(e.target===zoom||e.target.closest('button'))zoom.close()};
 window.addEventListener('hashchange',()=>zoom.close());
 document.onkeydown=e=>{if(e.key==='Escape'&&!zoom.open){if(!document.querySelector('#shortcuts').hidden)closeMenu();else location.hash='/'}};
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{
+ const card=[...screen.querySelectorAll('.entry,.case-next')].find(link=>link.hash===location.hash);
+ if(!card||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return render();
+ screen.querySelector('.reading>article>.showcase')?.style.setProperty('view-transition-name','none');
+ card.querySelector('.showcase').style.viewTransitionName='project-cover';
+ document.startViewTransition(render);
+});
 render();
 
 screen.addEventListener('click',event=>{

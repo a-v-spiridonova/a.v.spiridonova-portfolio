@@ -1,18 +1,6 @@
-function approachPage(){
-  const title=(ru,eng)=>'<h2>'+t(ru,eng)+'</h2>';
+function productionSteps(){
   const items=(pairs,fn)=>pairs.map((pair,i)=>fn(pair.map(tr),i)).join('');
   const number=i=>'<small>'+String(i+1).padStart(2,'0')+'</small>';
-  const principles=items([
-    ['Общая цель|Shared goal','Вместе с командой определяю, как будем оценивать результат. Для конкурса грантов важны заявки, для образовательной программы — чему научатся участники.|My team and I agree on how to measure success. For grants I look at applications. For a course I ask what participants will learn.'],
-    ['Право решать|Ownership','Вместе с тимлидом определяю, какие решения дизайнер примет сам и в каких точках ему понадобится помощь.|The team lead and I agree on which decisions the designer will make and when support will be useful.'],
-    ['Рост через практику|Learning through practice','Связываю план развития с реальной задачей. Например, дизайнер сам проводит защиту концепции, а после мы разбираем встречу.|I connect development plans to real work. A designer might present a concept independently and review the meeting with me afterwards.']
-  ],([h,p],i)=>'<div>'+number(i)+'<h3>'+h+'</h3><p>'+p+'</p></div>');
-  const columns=pairs=>items(pairs,([h,p])=>'<div><h3>'+h+'</h3><p>'+p+'</p></div>');
-  const responsibilities=columns([
-    ['Развитие команды|Team development','С тимлидами смотрю, как распределена нагрузка и каких специалистов не хватает. Планируем найм и подбираем каждому дизайнеру задачи, на которых он сможет вырасти.|With team leads, I review workloads and identify gaps in the team. We plan hiring and choose assignments that help each designer grow.'],
-    ['Запуск спецпроектов|Project launches','Объединяю продуктовую команду, маркетинг и разработку вокруг общей задачи. Договариваемся, кто принимает решения на каждом этапе и когда нужно подключить партнёров.|I bring product, marketing and engineering together around a shared goal. We agree on who makes decisions at each stage and when to involve partners.'],
-    ['Арт-дирекшн|Art direction','Задаю визуальное направление проекта. На ревью с дизайнерами студии и подрядчиками проверяю, как одна идея работает на разных носителях — от экрана приложения до съёмочной площадки.|I set the visual direction. In reviews with our designers and production partners, I look at how the same idea works across formats, from an app screen to a film set.']
-  ]);
   const stages=items([
     ['Контекст|Context','Разбираем, кто открывает приложение и зачем. Вместе с продуктом смотрим на ограничения сервиса и предыдущие запуски.|We look at who opens the app and why, then review service constraints and previous launches.','Аудит · Аналитика|Audit · Analytics','Карта задачи|Problem map'],
     ['Бриф|Brief','Формулируем действие пользователя и договариваемся, каким показателем оценим запуск.|We define the user action and agree on a measure of success.','Цель · Метрики|Goal · Metrics','Бриф проекта|Project brief'],
@@ -20,9 +8,23 @@ function approachPage(){
     ['Защита концепции|Concept review','Сравниваем варианты по задаче, стоимости и срокам. Представляю концепцию руководителям направлений и согласую с ними ключевые этапы работы.|We compare concepts against the brief, cost and timing. I present the concept to department leads and agree on milestones with them.','Арт-дирекшн · Ревью|Art direction · Review','Утверждённая концепция|Approved concept'],
     ['Запуск и разбор|Launch and review','После запуска смотрим на участие, повторные сессии и действия в сервисе. Выбираем, что развивать дальше.|After release, we review participation, return visits and service use to choose the next iteration.','Запуск · Аналитика|Release · Analytics','Итоги и следующие шаги|Findings and next steps']
   ],([h,p,tags,out],i)=>'<div>'+number(i)+'<article><h3>'+h+'</h3><p>'+p+'</p>'+tags.split(' · ').map(x=>'<em>'+x+'</em>').join('')+'</article><aside><small>'+t('Результат','Output')+'</small>'+out+'</aside></div>');
-  return '<div class="workpage">'+heading(t('Как я работаю','How I work'))+intro('Руковожу креативной студией внутри Т-Банка. Вместе с руководителями направлений определяю приоритеты, а с тимлидами решаю, кому доверить запуск и где команде понадобится поддержка.|I lead T-Bank’s in-house creative studio. I set priorities with department heads and work with team leads to decide who will lead each launch and where the team needs support.')+
-    '<section class="wp-dark">'+title('Принципы','Principles')+'<div class="wp-three">'+principles+'</div></section>'+
-    '<section>'+title('За что отвечаю в студии','My responsibilities in the studio')+'<div class="wp-three wp-responsibilities">'+responsibilities+'</div></section>'+
-    '<section>'+title('Как идёт проект','How a project runs')+'<div class="wp-stages">'+stages+'</div></section>'+
-    '<section>'+title('Рабочий ритм','Working rhythm')+'<div class="wp-three wp-rhythm">'+columns([['Старт|Start','Общий бриф с продуктом.|Shared product brief.'],['Ревью|Review','Разбор решений с тимлидами.|Design reviews with leads.'],['Демо|Demo','Проверка собранного сценария.|Walkthrough of the built experience.']])+'</div></section></div>';
+  return '<div class="workpage"><div class="wp-stages">'+stages+'</div></div>';
+}
+function approachPage(){
+ const questions=[
+  ['В какой момент подключаюсь к арт-дирекшну?|When do I step into art direction?',
+   'До начала работы договариваюсь с тимлидом, какие решения остаются за дизайнером. Сама проверяю те, что затронут сразу несколько команд. Например, в «Скиньте мяч» общий первый кадр связывал четыре ролика, а дальше у каждой истории могла быть своя графика.|I agree with the lead on which calls the designer owns. I review decisions that affect several teams. In Pass the Ball, the opening shot connected four films and let each story use its own visual language.',4],
+  ['Как понять, что дизайнер готов вести команду?|How do I assess readiness to lead?',
+   'Даю возможность самостоятельно защитить концепцию. После встречи обсуждаем, удалось ли объяснить выбор, услышать возражения и договориться о следующем шаге. Так становится понятно, что уже можно доверить человеку и где ему нужна поддержка.|I let the designer present a concept independently. Afterwards we discuss how they explained their choices, handled objections and agreed on a next step. That helps us identify what they can own and where they need support.'],
+  ['Как защищаю идею перед руководителями?|How do I present an idea to leadership?',
+   'Показываю варианты рядом и объясняю, что каждый потребует от команды и как повлияет на сроки. Для городского гида идею можно проверить на одном заведении. Человек видит афишу, узнаёт того же персонажа на экране и находит место на карте. Если связь теряется, понятно, какой шаг нужно доработать.|I compare options side by side, including staffing and timing. For a city guide the idea can be tested on a single venue. Someone sees a poster, recognises the character on screen and finds the place on the map. A broken connection tells us where to revise.',13],
+  ['Когда стоит пересмотреть решение?|When should we reconsider a decision?',
+   'Когда люди не проходят ключевой шаг. В «Магии отпуска» почти половина игроков уходила на обучении. Перед следующим сезоном команда проверила шесть гипотез в двенадцати тестах. После перезапуска обучение прошли 82% игроков.|When people get stuck at a critical step. Nearly half the players left during the Vacation Magic tutorial. Before the next season, the team tested six hypotheses in twelve sessions. After the relaunch, 82% completed the tutorial.',3],
+  ['Как согласовать запросы разных сервисов?|How do I reconcile requests from different teams?',
+   'Начинаю с того, зачем человек откроет проект. В «Секрете конфет» ему интересно узнать что-то о своём годе. Поэтому каждому предложению подбирали подходящую историю о покупках. Так у команд появился общий принцип отбора подарков.|I start with the reason someone opens the project. In Secret of Sweets, people wanted to discover something about their year. Pairing each offer with a spending story gave teams a common way to select gifts.',5],
+  ['Как вести несколько запусков одновременно?|How do I manage parallel launches?',
+   'С тимлидами смотрю на загрузку и выделяю этапы, где нужны внешние специалисты. Для съёмок заранее составляю план производства и работаю на площадке. В проекте с игровой студией сверяю ключевые этапы маршрута и задания партнёров.|I review capacity with team leads and identify stages that need outside expertise. For films, I plan production and work on set. With a game studio, I review key stages of the journey and how partner missions fit in.']
+ ];
+ return '<div class="workpage">'+heading(t('Как я работаю','How I work'))+intro('В начале проекта задаю два вопроса. Что должно измениться для клиента? Кто в команде готов за это отвечать?|I start with two questions. What should change for the customer? Who on the team is ready to own that change?')+
+ '<div class="decisions">'+questions.map(([question,copy,id],i)=>`<details ${i?'':'open'}><summary><small>0${i+1}</small>${tr(question)}</summary><p>${tr(copy)}</p>${id?projectLink(id):''}</details>`).join('')+'</div>'+studioLink()+'</div>';
 }
