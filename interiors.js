@@ -336,38 +336,20 @@ function campaignPlayer(){
 
 function pushkinShop(){
  const items=[
-  ['leni.png','Футболка «Счастливой лени верный сын» · «Товарищам»|T-shirt inspired by the poem To My Friends'],
-  ['dum.png','Футболка «Дум великих полн» · «Медный всадник»|T-shirt inspired by The Bronze Horseman'],
-  ['look1.jpg','Авоська «Невод» · «Сказка о рыбаке и рыбке»|The Seine string bag · The Tale of the Fisherman and the Fish'],
-  ['look3.jpg','Платок «Проза» · сюжеты из жизни и прозы Пушкина|Prose scarf · scenes from Pushkin’s life and fiction'],
-  ['look2.jpg','Футболка «Богат, хорош собою» · «Евгений Онегин»|T-shirt inspired by Eugene Onegin'],
-  ['look5.jpg','Платок «Сказка» · персонажи пушкинских сказок|Fairy Tale scarf · characters from Pushkin’s tales'],
-  ['look6.jpg','Футболка «Поднялась — и расцвела» · «Сказка о мёртвой царевне и о семи богатырях»|T-shirt inspired by The Tale of the Dead Princess and the Seven Knights']
+  ['bogat.avif','Футболка «Богат, хорош собою» · «Евгений Онегин»|T-shirt inspired by Eugene Onegin'],
+  ['dum.avif','Футболка «Дум великих полн» · «Медный всадник»|T-shirt inspired by The Bronze Horseman'],
+  ['rose.avif','Футболка «Поднялась — и расцвела» · «Сказка о мёртвой царевне и о семи богатырях»|T-shirt inspired by The Tale of the Dead Princess and the Seven Knights'],
+  ['leni.avif','Футболка «Счастливой лени верный сын» · «Товарищам»|T-shirt inspired by the poem To My Friends'],
+  ['nevod.avif','Авоська «Невод» · «Сказка о рыбаке и рыбке»|The Seine string bag · The Tale of the Fisherman and the Fish'],
+  ['prose.avif','Платок «Проза» · сюжеты из жизни и прозы Пушкина|Prose scarf · scenes from Pushkin’s life and fiction'],
+  ['tale.avif','Платок «Сказка» · персонажи пушкинских сказок|Fairy Tale scarf · characters from Pushkin’s tales']
  ];
-
- // Keep the full silhouettes and hide the campaign lettering around each product.
- const outlines={
-  'look1.jpg':'50,43 150,43 157,195 49,195',
-  'look2.jpg':'55,39 163,39 180,150 179,205 27,205 27,94 53,79',
-  'look3.jpg':'38,48 171,48 171,193 38,193',
-  'look5.jpg':'36,48 173,48 173,188 36,188',
-  'look6.jpg':'49,50 152,50 180,142 180,205 30,205 30,107'
- };
  const photo=(file,title)=>{
-  const src='assets/pushkin/'+file;
-  const outline=outlines[file];
-  const shirt=file==='look2.jpg'||file==='look6.jpg';
-  const picture=outline?`<svg class="shop-product" viewBox="${shirt?'23 -7 159 212':'12 -2 180 240'}" aria-hidden="true">
-   <clipPath id="cut-${file.slice(0,5)}"><polygon points="${outline}"/></clipPath>
-   <image href="${src}" width="205" height="205" clip-path="url(#cut-${file.slice(0,5)})" filter="url(#shop-paper)"/>
-  </svg>`:'<img loading="lazy" src="'+src+'" alt="'+tr(title)+'">';
-  return '<figure><button type="button" class="frame" aria-label="'+t('Увеличить — ','Enlarge — ')+tr(title)+'">'+picture+'</button><figcaption>'+tr(title)+'</figcaption></figure>';
+  const label=tr(title);
+  return '<figure><button type="button" class="frame" aria-label="'+t('Увеличить — ','Enlarge — ')+label+'"><img loading="lazy" src="assets/pushkin/shop/'+file+'" alt="'+label+'"></button><figcaption>'+label+'</figcaption></figure>';
  };
- // Key the yellow paper by its green/blue contrast, leaving neutral fabrics intact.
- const paper='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="shop-paper" color-interpolation-filters="sRGB">'+
- '<feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -7 7 0 3.9"/></filter></defs></svg>';
  return '<div class="pushkin-shop"><p>'+t('К 225-летию Пушкина вместе с Т‑Шопом мы выпустили лимитированную коллекцию. В квесте поэт сопровождал игрока в путешествии, а для футболок мы предложили выбрать его строчку под своё настроение.','For Pushkin’s 225th anniversary, we teamed up with T-Shop on a limited collection. In the quest, the poet was a travelling companion. For the T-shirts, we invited people to choose a line that matched their mood.')+'</p>'+
- paper+'<shop-carousel><div class="shop-strip">'+items.map(([file,title])=>photo(file,title)).join('')+'</div>'+
+ '<shop-carousel><div class="shop-strip">'+items.map(([file,title])=>photo(file,title)).join('')+'</div>'+
  '<div class="shop-controls"><button aria-label="'+t('Предыдущий товар','Previous product')+'">←</button><output></output><button aria-label="'+t('Следующий товар','Next product')+'">→</button></div></shop-carousel>'+
  '<p>'+t('На груди — короткая цитата, на спине — иллюстрация к произведению. Для аксессуаров выбрали другой ход. Невод из сказки о золотой рыбке стал авоськой, а сюжеты из сказок и прозы превратились в узоры для двух платков.','A short quote sits on the front of each shirt, with an illustration on the back. A fishing net from the tale of the golden fish became a string bag. Scenes from Pushkin’s stories and fairy tales became patterns for two scarves.')+'</p>'+
 
