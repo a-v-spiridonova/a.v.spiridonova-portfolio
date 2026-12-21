@@ -41,11 +41,11 @@ const projects = [
  'Нужно было связать карту, лиги и бонусы с заданиями партнёров. У каждого сервиса была своя цель, а клиенту нужен был один понятный маршрут.|We had to connect the map, leagues and bonuses to partner missions. Each service had its own goal, while customers needed one coherent journey.',
  'Координировала запуск сезона. Вместе с командой распределила предложения партнёров по клеткам игрового поля и связала прогресс с переходами между лигами. При подведении итогов отдельно оценивали охват игры и действия клиентов в сервисах.|Coordinated the season launch. Worked with the team to place partner offers on the board and connect progress to league promotions. We assessed game reach separately from customer actions in each service.',
  [['1,9 млн|1.9M','участников сезона|season participants'],['1,87 млн|1.87M','активных за месяц|monthly active users'],['22 тыс.|22K','новых накопительных счетов|new savings accounts'],['8,2 тыс.|8.2K','новых вкладов|new term deposits']], '#ffdf46','#211e15','https://ok.ru/group/53915694989329/topic/158187532862737'],
- [8,'Saving Challenge','Накопления|Savings',
- 'Как помочь клиентам регулярно откладывать деньги|Helping customers save regularly',
- 'После первого пополнения Инвесткопилки клиенту нужен понятный план на следующую неделю. Мы хотели сделать прогресс видимым.|After a first deposit, customers needed a clear plan for the following week. We wanted to make progress visible.',
- 'Запустила с командой программу накоплений на 21 неделю. Каждую неделю взнос увеличивался на один и тот же шаг. Чтобы не приходилось помнить о каждом взносе, предусмотрели автоматическое пополнение.|Launched a 21-week savings programme with the team. Contributions increased by a fixed amount each week. Automatic deposits helped them follow the plan.',
- [['849 474|849,474','участника|participants'],['21','неделя программы|weeks in the programme']], '#153c31','#c5f3d9','tinkoff-saving-challenge-formirovanie-finansovoy-privychki-polzovateley-i-prodvizhenie-investkopilki'],
+ [8,'Saving Challenge','Инвесткопилка · Тинькофф|Investkopilka · Tinkoff',
+ 'Как превратить первое пополнение копилки в еженедельную привычку?|How can a first deposit become a weekly habit?',
+ 'Чтобы начать копить, достаточно одного перевода. Сложнее вернуться через неделю. Задача челленджа — помочь клиентам открыть Инвесткопилку и регулярно её пополнять.|One transfer is enough to start saving. Coming back a week later is harder. The challenge helped customers open a savings account and keep contributing.',
+ 'Вместе с командой запустила челлендж с растущим взносом. Для каждой недели задали простое правило — отложить на один шаг больше, чем в предыдущую. В интерфейсе связали три вещи — цель недели, уже внесённую сумму и следующий взнос.|My team and I launched a savings challenge. Each week the contribution grew by a fixed amount. The interface brought together the weekly target, the amount already deposited and the next contribution.',
+ [['36 млн|36M','охват кампании|campaign reach'],['138 тыс.|138K','новых Инвесткопилок|new accounts'],['932 843|932,843','участника на первой неделе|participants in week one'],['123 068|123,068','участников на седьмой неделе|participants in week seven']]],
  [10,'Спейс-Инвесторс|Space Investors','Т-Инвестиции · Котлетка|T-Investments · Kotletka',
  'Как познакомить с Т-Инвестициями через игру, в которой кристаллы начинают расти сами|Introducing T-Investments through a game that earns crystals on its own',
  'Мы хотели показать, как сегодняшнее решение меняет будущий результат. Начать можно было с одного нажатия на Котлетку. Дальше игрок решал, копить кристаллы или тратить их на оборудование, которое приносит новые кристаллы каждый час.|We wanted players to see how a choice today affects what happens later. One tap on Kotletka was enough to start. Players could save their crystals or spend them on equipment that generated more every hour.',
@@ -87,13 +87,14 @@ const visuals={
  16:['#f7cbe0','heart/cover'],
  13:['#ffdf31','city-cover','guide'],14:['#633897','party','gifts'],
  4:['#ffecaa','grant'],
- 5:['#211d28','ny-cover'],8:['#608ccf','saving'],
+ 5:['#211d28','ny-cover'],
  10:['#2c1656','kotletka'],9:['#d9bff9','nakopidoku1','nakopidoku0'],
  0:['#261443','prizopoly'],3:['#222029','runner-home-before-after'],
  1:['#ffda3d','legendary-game0','legendary-game1'],12:['#a49aff','quizi1','quizi2'],
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
+ if(p.id===8)return '<div class="thumb showcase saving-cover" aria-hidden="true"></div>';
  if(p.id===7)return '<div class="thumb showcase push-cover">'+['portrait','route','letter'].map(file=>'<span class="quest-phone"><span style="background-image:url(assets/pushkin/display/'+file+'.webp)"></span></span>').join('')+'</div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
@@ -116,6 +117,7 @@ function cases(){
 function caseBlocks(p){
  if(p.id===4)return yardStory(p);
  const blocks=[['Задача|Challenge',tr(p.task)],['Вклад в проект|Contribution',tr(p.role)]];
+ if(p.id===8)return blocks.concat(savingStory(p));
  if(p.id===14){
    const gallery=(key,caption)=>'<div class="story-gallery"><figure><button class="frame"><img loading="lazy" src="assets/matinee/'+key+'.webp" alt="'+caption+'"></button><figcaption>'+caption+'</figcaption></figure></div>';
    blocks[1][1]+=gallery('titles',t('Четыре из 23 титулов. Из сториз по кнопке «Получить подарок» гости попадали на утренник.','Four of the 23 titles. The gift button in Stories took guests to the party.'));
@@ -302,10 +304,6 @@ const walkthroughs={
  3:[
  ['@magic0','Первый сезон · «Магия отпуска»|Season one · Vacation Magic'],
  ['@fairytale0','Второй сезон · «Бегущий по сказке»|Season two · Fairytale Runner']],
- 8:[
- ['=01','На первой неделе участник делает первый взнос.|Participants make their first deposit in week one.'],
- ['=02','Со второй недели взнос растёт на один и тот же шаг. Можно подключить автопополнение.|From week two the deposit increases by a fixed amount. Participants can automate deposits.'],
- ['=21','Последний взнос завершает программу. Участник видит итог своих накоплений.|The final deposit completes the challenge and participants see their savings.']]
 };
 function walkthrough(id){
  const frames=walkthroughs[id];
@@ -441,3 +439,24 @@ customElements.define('shop-carousel',class extends HTMLElement{
  }
  disconnectedCallback(){this.resize?.disconnect()}
 });
+
+function savingStory(p){
+ const states=[
+  ['waiting','Пока копилка открывается, календарь уже виден. Кнопка пополнения пока недоступна.|The calendar appears while the account opens. Deposits are disabled.'],
+  ['ready','Жёлтый контур отмечает текущую неделю. Под календарём видно, сколько осталось внести.|A yellow outline marks this week. The amount due appears below the calendar.'],
+  ['complete','Галочка подтверждает взнос. Под ней появляется цель на следующую неделю.|A check mark confirms the deposit. The next target appears below.']
+ ];
+ const weekly=[932843,466438,303201,233511,178957,145100,123068];
+ return [
+  ['Как менялся календарь|Designing the calendar',
+   '<p>'+t('В сезоне 2023 года у каждой из 15 недель был свой цвет. Вместе они складывались в спираль. В версии на 16 недель разложили те же цвета по сетке 4 × 4. Теперь у каждой недели есть номер, а у выполненного задания — галочка.','In the 2023 season, each of the 15 weeks had its own colour in a spiral. In the 16-week version, the colours formed a four-by-four grid. Each week got a number and each completed task a check mark.')+'</p>'+
+   '<div class="story-gallery portrait savings-states">'+states.map(([key,text])=>`<figure><button class="frame" aria-label="${t('Увеличить','Enlarge')}"><img loading="lazy" src="assets/saving/${key}.png" alt="${tr(text)}"></button><figcaption>${tr(text)}</figcaption></figure>`).join('')+'</div>'],
+  ['Мобильный прототип|Mobile prototype',
+   '<p>'+t('Откройте Saving Challenge на главной банка. Попробуйте внести часть суммы, а затем пополните копилку до цели. В демо можно перейти к следующей неделе сразу.','Open Saving Challenge on the bank home screen. Make a partial deposit, reach your target, then advance straight to the next week.')+'</p>'+
+   '<iframe class="sweet-demo saving-demo" src="sweets.html?saving" loading="lazy" title="Saving Challenge"></iframe><p class="heart-note">'+t('Версия на 16 недель. Все операции в прототипе условные.','16-week version. All transactions are simulated.')+'</p>'],
+  ['Сезон 2023 года|2023 season',facts(p.metrics)],
+  ['Участники по неделям|Weekly participants',
+   '<div class="saving-chart">'+weekly.map((n,i)=>`<div><span>${t('Неделя','Week')} ${i+1}</span><i style="width:${100*n/weekly[0]}%"></i><b>${n.toLocaleString(en?'en-US':'ru-RU')}</b></div>`).join('')+'</div><p>'+
+   t('Самый заметный спад пришёлся на переход от первого взноса ко второму. На второй неделе участвовало вдвое меньше людей, чем на первой.','The biggest drop came between the first and second deposits. Week two had half as many participants as week one.')+'</p>']
+ ];
+}
