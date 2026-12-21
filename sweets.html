@@ -20,10 +20,19 @@
 </div>
 <main aria-label="Секрет конфет"></main>
 <script>
+const pushkin=new URLSearchParams(location.search).has('pushkin')
 const matinee=new URLSearchParams(location.search).has('matinee')
 const demo=document.createElement('script')
-demo.src=matinee?'matinee.js?v=bags4':'sweets.js?v=recap5'
-if(matinee){
+demo.src=pushkin?'pushkin.js?v=1':matinee?'matinee.js?v=bags4':'sweets.js?v=recap5'
+if(pushkin){
+  const css=document.createElement('link')
+  css.rel='stylesheet'
+  css.href='pushkin.css?v=1'
+  document.head.append(css)
+  document.title='Пушкин-квест · Прототип'
+  document.querySelector('.bank').hidden=true
+  document.querySelector('main').ariaLabel='Пушкин-квест'
+}else if(matinee){
   const css=document.createElement('link')
   css.rel='stylesheet'
   css.href='matinee.css?v=bags4'

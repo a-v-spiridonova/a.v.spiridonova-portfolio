@@ -294,3 +294,12 @@ body,body *,body *::before,body *::after{font-family:"IBM Plex Sans",sans-serif!
 @media(max-width:700px){
  .files{min-height:calc(2 * clamp(56px,17vw,80px) + 12px + 4.6em);font-size:clamp(12px,3.85vw,17px)}
 }
+
+.push-cover{background:#ffdd2d}
+.showcase.push-cover img{object-fit:contain}
+.push-web{height:min(56svh,460px);overflow:auto;border-radius:16px;background:#ffdd2d;scrollbar-width:thin}
+.push-web img{display:block;width:100%;height:auto}
+@media(max-width:700px){.push-web{height:65vw}}
+.reading .push-demo{height:min(75svh,810px);width:min(100%,36svh,388px);background:#ffdd2d}
+.push-entries{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:15px}
+.push-entries a{text-decoration:underline;text-underline-offset:4px}

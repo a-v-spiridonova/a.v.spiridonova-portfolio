@@ -28,9 +28,9 @@ const projects = [
  [['66 млн|66M','охват кампании|campaign reach'],['1 200+|1,200+','заявок|applications']], '#cef493','#172b1c','https://ngogarant.ru/news/view/4362'],
  [7,'Пушкин|Pushkin','Культурный проект|Culture',
  'Что о ваших тратах сказал бы Пушкин?|What would Pushkin say about your spending?',
- 'К 225-летию поэта нужно было связать культурную программу банка с повседневными действиями клиентов.|For the poet’s 225th birthday, we wanted to connect the bank’s cultural programme with everyday customer activity.',
- 'Руководила запуском квеста. Вместе с командой объединила задания разных сервисов в маршрут по местам из биографии Пушкина. Каждое выполненное задание продвигало карету на несколько вёрст и открывало новую историю о поэте.|Led the launch of the quest. Worked with the team to turn tasks from different services into a journey through Pushkin’s life. Each task moved the carriage along the route and unlocked another story.',
- [['929 509|929,509','участников|participants'],['2,28 млн|2.28M','посетителей|visitors'],['1,75 млн|1.75M','выполненных заданий|completed tasks'],['8 575|8,575','новых накопительных счетов|new savings accounts']], '#eadbc4','#502213','t-bank-chto-o-vashih-tratah-skazal-by-pushkin-kvest-s-zadaniyami-k-225-letiyu-poeta'],
+ 'К 225-летию Пушкина банк хотел показать, как технологии помогают знакомиться с культурой. Задача команды — увлечь людей квестом и через задания познакомить их с разными сервисами банка.|For Pushkin’s 225th birthday, the bank wanted to show how technology can bring culture closer. The team designed a quest to introduce people to different banking services through play.',
+ 'Руководила запуском квеста. Вместе с командой объединила задания разных сервисов в маршрут по местам из биографии Пушкина. На маршруте длиной 500 вёрст чередовали награды и письма поэта. Первое задание связали с личной статистикой трат.|Led the launch of the quest. Worked with the team to turn tasks from different services into a journey through Pushkin’s life. Each task moved the carriage along the route and unlocked another story.',
+ [['≥ 1 млн|≥ 1M','участников квеста в мобильном банке|participants in the mobile banking quest'],['≥ 120 млн|≥ 120M','общий охват кампании|total campaign reach']], '#eadbc4','#502213','t-bank-chto-o-vashih-tratah-skazal-by-pushkin-kvest-s-zadaniyami-k-225-letiyu-poeta'],
  [5,'Секрет конфет|Secret of Sweets','Новогодняя кампания|Holiday campaign',
  'Как превратить итоги года в новогодний подарок, который открывают весь декабрь|How do you turn a year in review into a gift that lasts all December?',
  'В декабре 2024 года Т-Банк объединил новогодние предложения разных команд в одном адвент-календаре. Хотелось, чтобы клиенты возвращались за следующей конфетой и делились с друзьями тем, что нашли под фантиком.|In December 2024, T-Bank brought holiday offers from across the bank into one advent calendar. We wanted people to come back for the next sweet and share what they found inside.',
@@ -86,7 +86,7 @@ const ordered=sections.flatMap(([,ids])=>ids.map(id=>projects.find(p=>p.id===id)
 const visuals={
  16:['#f7cbe0','heart/cover'],
  13:['#ffdf31','city-cover','guide'],14:['#633897','party','gifts'],
- 4:['#ffecaa','grant'],7:['#ded7ca','pushkin0','pushkin1'],
+ 4:['#ffecaa','grant'],
  5:['#211d28','ny-cover'],8:['#608ccf','saving'],
  10:['#2c1656','kotletka'],9:['#d9bff9','nakopidoku1','nakopidoku0'],
  0:['#261443','prizopoly'],3:['#222029','runner-home-before-after'],
@@ -94,6 +94,7 @@ const visuals={
  2:['#d3e6ab','match-three0','match-three1']
 };
 function cover(p){
+ if(p.id===7)return '<div class="thumb showcase push-cover"><img loading="lazy" src="assets/pushkin/quest/ad.webp" alt=""></div>';
  if(p.id===13)return '<div class="thumb showcase city-cover"><img src="assets/projects/city-cover.webp" alt=""></div>';
  const [bg,...art]=visuals[p.id];
  const media=art.map(name=>{
@@ -165,6 +166,17 @@ function caseBlocks(p){
      ['runner-game-before-after','В первом сезоне маг летел над лесом. В перезапуске появились пиксельные локации и новая карта пути.|The original flight through the forest gave way to pixel art and a redesigned route map.']
    ])]);
    blocks.push(['Что изменили|What changed',t('Перед перезапуском команда проверила шесть гипотез на 12 тестах с клиентами. В следующей версии у каждой локации появился значок в паспорте путешественника, а прогресс стал виден на шкале бонусов.','The team tested six hypotheses in 12 customer sessions before relaunch. The new version awarded a passport badge for each location and tracked progress on a reward meter.')]);
+ }else if(p.id===7){
+   blocks.push(['Вход в квест|Starting the quest',
+     '<p>'+t('Из рекламы и соцсетей люди попадали на открытую страницу с золотой рыбкой. Здесь можно было познакомиться с цифровым аватаром Пушкина, посмотреть коллекцию Т‑Шопа и перейти в квест. Для клиентов банка сделали короткий путь из сториз, баннеров, персональной ленты и игры «5 букв».','Ads and social posts led to a public page where visitors met a digital Pushkin, explored the T-Shop collection and entered the quest. Customers could also join directly from Stories, banners, their personal feed and the 5 Letters game.')+'</p>'+
+     '<div class="push-web" tabindex="0" role="region" aria-label="'+t('Главная до авторизации, прокрутите вниз','Public landing page, scroll down')+'"><img loading="lazy" src="assets/pushkin/quest/desktop.webp" width="1748" height="5350" alt="'+t('Пушкин — для всех, Т-Банк — для каждого','Pushkin for everyone, T-Bank for everyone')+'"></div>'+
+     '<p class="heart-note">'+t('Главная страница до авторизации. Прокрутите макет внутри окна.','Scroll inside the window to explore the public landing page.')+'</p>'],
+    ['Мобильный прототип|Mobile prototype',
+     '<p>'+t('Нажмите «Участвовать», а затем выберите «Пушкин-квест» на главной банка. Каждое задание добавляет вёрсты. Листайте маршрут вбок, чтобы открыть сундук, прочитать письмо и увидеть, сколько осталось до розыгрыша.','Tap «Участвовать», then «Пушкин-квест» on the bank home screen. Tasks add distance. Swipe the route to open a chest, read a letter and see how far you are from the draw.')+'</p>'+
+     '<div class="push-entries"><a href="sweets.html?pushkin&v=1" target="quest-phone">'+t('Сайт до входа','Public site')+'</a><a href="sweets.html?pushkin&bank&v=1" target="quest-phone">'+t('Мобильный банк','Banking app')+'</a></div>'+
+     '<iframe name="quest-phone" class="sweet-demo push-demo" loading="lazy" src="sweets.html?pushkin&v=1" title="Пушкин-квест"></iframe>'+
+     '<p class="heart-note">'+t('Демо на основе макетов. Авторизация и операции условные. Задание «Слушать» показано без аудио.','This prototype uses the original designs. Sign-in and transactions are simulated. The listening task is shown without audio.')+' <a target="_blank" rel="noopener" href="sweets.html?pushkin&v=1">'+t('Открыть отдельно','Open separately')+' ↗</a></p>'],
+    ['Платёжные стикеры|Payment stickers','<div class="story-gallery"><figure><button class="frame"><img loading="lazy" src="assets/pushkin/quest/stamps.webp" alt="'+t('Стикеры Т-Pay с героями сказок Пушкина','T-Pay stickers featuring Pushkin’s fairy tales')+'"></button><figcaption>'+t('Золотая рыбка с главной страницы, белка и кот учёный из сказок перешли на платёжные стикеры. К каждому сюжету подобрали пушкинскую строку.','The goldfish from the landing page, a squirrel and the learned cat appeared on payment stickers alongside lines from Pushkin.')+'</figcaption></figure></div>'])
  }else blocks.push([label,walkthrough(p.id)]);
  if(p.id===5){
    blocks.push(['Дизайн конфет|Sweet design','<p>'+t('Для названий мы обыграли знакомые с детства сладости. Так «Раковые шейки» превратились в «Крабовые спинки». Отсылку поддержали яркая обёртка и иллюстрация краба.','The names play on familiar childhood sweets. A classic Russian candy called Crayfish Tails became Crab Backs, complete with a bright wrapper and a crab illustration.')+'</p>'+t('После 12 тестов с клиентами команда убрала лишние переходы. Теперь достаточно открыть фантик, чтобы увидеть траты за год в одной категории и выбрать бонус. Для каждой конфеты продумали три состояния.','After 12 customer tests the team removed extra navigation. Unwrapping a sweet revealed annual spending in one category and a choice of rewards. Each sweet had three states.')+storyGallery([
@@ -203,6 +215,10 @@ function caseBlocks(p){
        ['Киберсюрприз|Cyber Surprise','1 144 784|1,144,784'],['Бекончик|Bacon Bite','1 102 776|1,102,776'],['Крабовые спинки|Crab Backs','1 022 812|1,022,812']])+
      '<p>'+t('SPR проекта — 76%. Проект получил бронзу ADCR Awards.','The project recorded 76% SPR and won bronze at the ADCR Awards.')+'</p>']);
    return blocks;
+ }
+ if(p.id===7){
+   blocks.push(['Целевые KPI|Campaign targets',facts(p.metrics)+'<p>'+t('Ещё одна цель — чтобы люди чаще отмечали поддержку культурных и социальных проектов и технологичность банка.','The campaign also aimed to strengthen perceptions of the bank as technologically advanced and supportive of cultural and social projects.')+'</p>'])
+   return blocks
  }
  blocks.push([p.id===10?'Итоги двух проектов|Combined results':p.id===0?'Показатели отдельного сезона|Individual season results':'Итоги|Results',(p.id===10?'<p class="preface">'+t('Суммарные результаты «Спейс-Инвесторс» и ','Combined figures for Space Investors and ')+'<a href="#/cases/8"><u>Saving Challenge</u></a>.</p>':'')+facts(p.metrics)]);
  return blocks;
@@ -276,9 +292,6 @@ const walkthroughs={
  10:[
  ['space0.webp','На баннере герой сразу показывает основное действие игры — нажатие на Котлетку.|The campaign opens with the main action, tapping the character.'],
  ['space1.webp','Отдельная карточка показывает состав призов и дату розыгрыша.|A separate card lists prizes and the draw date.']],
- 7:[
- ['@pushkin0','На старте карета знакомит игрока с маршрутом по биографии Пушкина.|The carriage introduces the journey through Pushkin’s life.'],
- ['@pushkin1','Список заданий показывает, сколько вёрст добавит каждое действие.|Each task shows the distance it adds to the route.']],
  2:[
  ['@match-three0','Карта связывает уровни в маршрут и показывает текущую позицию.|The map connects levels and marks the current position.'],
  ['@match-three1','В таблице лиги своя строка выделена цветом, чтобы быстро сравнить очки.|The highlighted row makes it easy to compare scores in the league.']],
