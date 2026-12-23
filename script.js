@@ -28,7 +28,7 @@ function peonyPoster() {
 }
 
 function desktop() {
-  const title = t('Саша Спиридонова — руководитель креативной студии',
+  const title = t('Саша&nbsp;Спиридонова&nbsp;—<br>руководитель креативной студии',
     'Sasha Spiridonova — Head of Creative Studio');
   return '<section class="desk"><div class="left"><h1>' + title +
     '</h1><div class="files">' + tabs.map(folder).join('') + '</div></div>' +
